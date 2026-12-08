@@ -35,3 +35,6 @@ Thumbs.db
 
 # Testes
 coverage/
+
+# Diário pessoal de progresso (fica só local)
+PROGRESS.md
