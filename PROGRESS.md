@@ -70,5 +70,5 @@ Assets do app ficaram em `public/assets/img/`: `logomiau.png`, `logomiau2.png`, 
 ### Dia 01 (08/12/2026)
 - **Feito:** auditoria completa; protótipo movido para `legacy/` (referência visual e de campos para a migração); assets em `public/assets/img/`; portfólio removido (continua no histórico do git); `.gitignore` e `.env.example` (variáveis `NEXT_PUBLIC_FIREBASE_*`) criados.
 - **Teste:** abrir `legacy/miau.html` no navegador; logo e navegação até os formulários funcionam como antes.
-- **Atenção:** o portfólio (`curriculovitoria.vercel.app`) parece ser servido a partir deste repo. Antes de fazer merge na `main`, mover o portfólio para um repo próprio ou desconectar o deploy.
+- **Portfólio antigo** (`curriculovitoria.vercel.app`): descontinuado, pode ser removido sem impacto.
 - **Pendente para o Dia 02:** scaffold Next.js (App Router + TypeScript) na raiz, estrutura `src/{app,components,services,models,lib/matching,theme}` e tema com `#df87bb`, `#e0e0e0`, `#eecde2`, `#424242` + Merriweather.
