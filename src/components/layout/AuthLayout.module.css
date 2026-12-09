@@ -1,0 +1,17 @@
+.page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 16px 40px;
+}
+
+.logo { display: block; margin: 8px auto 16px; }
+
+.content { width: 100%; max-width: 420px; }
+
+.header { text-align: center; margin-bottom: 24px; }
+.title { font-size: 1.6rem; }
+.subtitle { margin: 8px 0 0; color: var(--color-text-muted); }
+
+.footer { margin-top: 20px; text-align: center; }

@@ -1,0 +1,3 @@
+.form { display: grid; gap: 16px; }
+.actions { margin-top: 8px; }
+.success { display: grid; gap: 20px; text-align: center; }

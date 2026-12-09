@@ -1,9 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import { useState, type FormEvent } from "react";
-import { validarCadastro, type CadastroErrors } from "@/lib/validation/cadastro";
+import { AuthLayout } from "@/components/layout/AuthLayout";
+import { Alert, Button, LinkButton, TextField } from "@/components/ui";
+import { SENHA_MINIMA, validarCadastro, type CadastroErrors } from "@/lib/validation/cadastro";
 import { cadastrarUsuario } from "@/services/auth";
 import { friendlyMessage } from "@/services/firebase";
+import styles from "./page.module.css";
 
 export default function CadastroPage() {
   const [valores, setValores] = useState({ nome: "", email: "", senha: "", confirmarSenha: "" });
@@ -14,16 +18,19 @@ export default function CadastroPage() {
 
   const campo = (k: keyof typeof valores) => ({
     value: valores[k],
-    onChange: (e: React.ChangeEvent<HTMLInputElement>) =>
-      setValores((v) => ({ ...v, [k]: e.target.value })),
+    error: erros[k],
+    onChange: (e: React.ChangeEvent<HTMLInputElement>) => {
+      setValores((v) => ({ ...v, [k]: e.target.value }));
+      if (erros[k]) setErros((atual) => ({ ...atual, [k]: undefined }));
+    },
   });
 
   async function enviar(e: FormEvent) {
     e.preventDefault();
     setErroGeral("");
-    const e2 = validarCadastro(valores);
-    setErros(e2);
-    if (Object.keys(e2).length > 0) return;
+    const novosErros = validarCadastro(valores);
+    setErros(novosErros);
+    if (Object.keys(novosErros).length > 0) return;
     setEnviando(true);
     try {
       await cadastrarUsuario(valores.nome, valores.email, valores.senha);
@@ -37,41 +44,62 @@ export default function CadastroPage() {
 
   if (sucesso)
     return (
-      <main style={{ maxWidth: 400, margin: "0 auto", padding: 32 }}>
-        <h1>Conta criada!</h1>
-        <p>Bem-vinda(o) ao MiAu.</p>
-      </main>
+      <AuthLayout title="Conta criada!" subtitle="Que bom ter você no MiAu.">
+        <div className={styles.success}>
+          <p>Agora vamos encontrar o melhor match entre você e os animais das ONGs.</p>
+          <LinkButton href="/" fullWidth>
+            Continuar
+          </LinkButton>
+        </div>
+      </AuthLayout>
     );
 
   return (
-    <main style={{ maxWidth: 400, margin: "0 auto", padding: 32 }}>
-      <h1>Criar conta</h1>
-      <form onSubmit={enviar} noValidate style={{ display: "grid", gap: 12 }}>
-        <label>
-          Nome completo
-          <input type="text" autoComplete="name" {...campo("nome")} />
-          {erros.nome && <small role="alert">{erros.nome}</small>}
-        </label>
-        <label>
-          E-mail
-          <input type="email" autoComplete="email" {...campo("email")} />
-          {erros.email && <small role="alert">{erros.email}</small>}
-        </label>
-        <label>
-          Senha
-          <input type="password" autoComplete="new-password" {...campo("senha")} />
-          {erros.senha && <small role="alert">{erros.senha}</small>}
-        </label>
-        <label>
-          Confirmar senha
-          <input type="password" autoComplete="new-password" {...campo("confirmarSenha")} />
-          {erros.confirmarSenha && <small role="alert">{erros.confirmarSenha}</small>}
-        </label>
-        {erroGeral && <p role="alert">{erroGeral}</p>}
-        <button type="submit" disabled={enviando}>
-          {enviando ? "Criando..." : "Cadastrar"}
-        </button>
+    <AuthLayout
+      title="Criar conta"
+      subtitle="Aqui encontramos o animal mais compatível com você."
+      footer={
+        <p>
+          Já tem uma conta? <Link href="/login">Entrar</Link>
+        </p>
+      }
+    >
+      <form onSubmit={enviar} noValidate className={styles.form}>
+        <TextField
+          label="Nome completo"
+          type="text"
+          autoComplete="name"
+          placeholder="Ex.: Maria Souza"
+          {...campo("nome")}
+        />
+        <TextField
+          label="E-mail"
+          type="email"
+          autoComplete="email"
+          inputMode="email"
+          placeholder="voce@email.com"
+          {...campo("email")}
+        />
+        <TextField
+          label="Senha"
+          type="password"
+          autoComplete="new-password"
+          hint={`Mínimo de ${SENHA_MINIMA} caracteres.`}
+          {...campo("senha")}
+        />
+        <TextField
+          label="Confirmar senha"
+          type="password"
+          autoComplete="new-password"
+          {...campo("confirmarSenha")}
+        />
+        {erroGeral && <Alert>{erroGeral}</Alert>}
+        <div className={styles.actions}>
+          <Button type="submit" fullWidth loading={enviando}>
+            {enviando ? "Criando conta..." : "Cadastrar"}
+          </Button>
+        </div>
       </form>
-    </main>
+    </AuthLayout>
   );
 }

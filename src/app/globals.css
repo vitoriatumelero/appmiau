@@ -1,19 +1,56 @@
 :root {
   --color-primary: #df87bb;
+  --color-primary-strong: #b4558e;
+  --color-primary-stronger: #96426f;
+  --color-primary-soft: #f7e3ef;
   --color-secondary: #e0e0e0;
   --color-background: #eecde2;
   --color-text: #424242;
+  --color-text-muted: #6b6b6b;
   --color-white: #ffffff;
-  --font-title: "Merriweather", Georgia, serif;
+  --color-error: #b3261e;
+  --color-error-soft: #fdecea;
+  --color-success: #2e7d4f;
+  --color-success-soft: #e6f4ec;
+
+  --font-title: var(--font-merriweather), Georgia, serif;
+  --font-body: var(--font-nunito), system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 10px 30px rgba(150, 66, 111, 0.12), 0 2px 6px rgba(150, 66, 111, 0.08);
+  --focus-ring: 0 0 0 3px rgba(223, 135, 187, 0.55);
 }
 
 * { box-sizing: border-box; }
+
+html, body { height: 100%; }
 
 body {
   margin: 0;
   background: var(--color-background);
   color: var(--color-text);
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3 { font-family: var(--font-title); }
+h1, h2, h3 {
+  font-family: var(--font-title);
+  line-height: 1.25;
+  margin: 0;
+}
+
+a {
+  color: var(--color-primary-strong);
+  font-weight: 700;
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+a:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: 4px; }
+
+button, input, select, textarea { font: inherit; color: inherit; }

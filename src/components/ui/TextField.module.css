@@ -1,0 +1,22 @@
+.field { display: grid; gap: 6px; }
+
+.label { font-weight: 700; font-size: 0.95rem; }
+
+.input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 2px solid var(--color-secondary);
+  border-radius: var(--radius-sm);
+  background: var(--color-white);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.input::placeholder { color: #9e9e9e; }
+.input:hover { border-color: var(--color-primary); }
+.input:focus { outline: none; border-color: var(--color-primary-strong); box-shadow: var(--focus-ring); }
+
+.invalid { border-color: var(--color-error); }
+.invalid:hover, .invalid:focus { border-color: var(--color-error); }
+
+.hint { font-size: 0.85rem; color: var(--color-text-muted); }
+.error { font-size: 0.85rem; color: var(--color-error); font-weight: 600; }
