@@ -1,3 +1,5 @@
 .form { display: grid; gap: 16px; }
 .forgot { justify-self: end; margin-top: -8px; font-size: 0.9rem; font-weight: 600; }
 .actions { margin-top: 8px; }
+.forgot { padding: 4px 2px; border-radius: 6px; }
+.forgot:focus-visible { outline: 3px solid var(--color-primary-strong); outline-offset: 2px; }
