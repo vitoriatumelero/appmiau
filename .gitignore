@@ -36,8 +36,9 @@ Thumbs.db
 # Testes
 coverage/
 
-# Diário pessoal de progresso (fica só local)
+# Arquivos pessoais (ficam só local)
 PROGRESS.md
+SPEC.md
 
 # Gerado automaticamente pelo Next.js
 AGENTS.md
