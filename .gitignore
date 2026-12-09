@@ -38,3 +38,6 @@ coverage/
 
 # Diário pessoal de progresso (fica só local)
 PROGRESS.md
+
+# Gerado automaticamente pelo Next.js
+AGENTS.md
