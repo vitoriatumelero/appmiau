@@ -8,6 +8,7 @@ import {
   type User,
 } from "firebase/auth";
 import { getAuthClient, safely } from "./firebase";
+import { COLLECTIONS, salvarDocumento } from "./db";
 
 export const registrar = (nome: string, email: string, senha: string) =>
   safely(async () => {
@@ -26,3 +27,18 @@ export const recuperarSenha = (email: string) =>
 
 export const observarSessao = (cb: (user: User | null) => void) =>
   onAuthStateChanged(getAuthClient(), cb);
+
+/** Cria a conta no Auth e o registro correspondente na coleção Users. */
+export const cadastrarUsuario = (nome: string, email: string, senha: string) =>
+  safely(async () => {
+    const nomeLimpo = nome.trim().replace(/\s+/g, " ");
+    const emailLimpo = email.trim().toLowerCase();
+    const user = await registrar(nomeLimpo, emailLimpo, senha);
+    await salvarDocumento(COLLECTIONS.users, user.uid, {
+      uid: user.uid,
+      nome: nomeLimpo,
+      email: emailLimpo,
+      criadoEm: Date.now(),
+    });
+    return user;
+  });
