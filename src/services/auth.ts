@@ -1,7 +1,9 @@
 import {
   createUserWithEmailAndPassword,
+  browserLocalPersistence,
   onAuthStateChanged,
   sendPasswordResetEmail,
+  setPersistence,
   signInWithEmailAndPassword,
   signOut,
   updateProfile,
@@ -17,13 +19,19 @@ export const registrar = (nome: string, email: string, senha: string) =>
     return cred.user;
   });
 
+/** Faz login mantendo a sessão no navegador, mesmo depois de fechar o app. */
 export const entrar = (email: string, senha: string) =>
-  safely(async () => (await signInWithEmailAndPassword(getAuthClient(), email, senha)).user);
+  safely(async () => {
+    const auth = getAuthClient();
+    await setPersistence(auth, browserLocalPersistence);
+    const cred = await signInWithEmailAndPassword(auth, email.trim().toLowerCase(), senha);
+    return cred.user;
+  });
 
 export const sair = () => safely(() => signOut(getAuthClient()));
 
 export const recuperarSenha = (email: string) =>
-  safely(() => sendPasswordResetEmail(getAuthClient(), email));
+  safely(() => sendPasswordResetEmail(getAuthClient(), email.trim().toLowerCase()));
 
 export const observarSessao = (cb: (user: User | null) => void) =>
   onAuthStateChanged(getAuthClient(), cb);
