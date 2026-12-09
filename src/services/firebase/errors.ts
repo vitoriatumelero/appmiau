@@ -17,6 +17,8 @@ const MESSAGES: Record<string, string> = {
   "auth/email-already-in-use": "Já existe uma conta com este e-mail.",
   "auth/weak-password": "A senha é muito fraca. Use pelo menos 6 caracteres.",
   "auth/too-many-requests": "Muitas tentativas. Aguarde um pouco e tente de novo.",
+  "auth/missing-email": "Informe o e-mail da sua conta.",
+  "auth/missing-password": "Informe sua senha.",
   "auth/user-disabled": "Esta conta foi desativada.",
   "auth/network-request-failed": "Sem conexão com a internet. Verifique sua rede.",
   "permission-denied": "Você não tem permissão para realizar esta ação.",

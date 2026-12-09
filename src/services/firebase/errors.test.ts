@@ -7,6 +7,11 @@ describe("friendlyMessage", () => {
     expect(friendlyMessage({ code: "auth/email-already-in-use" })).toMatch(/já existe/i);
     expect(friendlyMessage({ code: "auth/network-request-failed" })).toMatch(/conexão/i);
   });
+  it("traduz erros de login e recuperação", () => {
+    expect(friendlyMessage({ code: "auth/invalid-credential" })).toBe("E-mail ou senha incorretos.");
+    expect(friendlyMessage({ code: "auth/too-many-requests" })).toMatch(/muitas tentativas/i);
+    expect(friendlyMessage({ code: "auth/missing-email" })).toMatch(/e-mail/i);
+  });
   it("usa mensagem genérica para desconhecidos", () => {
     expect(friendlyMessage(new Error("x"))).toBe("Algo deu errado. Tente novamente.");
   });
