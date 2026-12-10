@@ -5,3 +5,5 @@ Componentes de UI reutilizáveis. Toda tela nova deve usar estes componentes e a
 - `ui/Card`: cartão branco arredondado com sombra.
 - `ui/Alert`: mensagens de erro (`tone="error"`) e sucesso (`tone="success"`).
 - `layout/AuthLayout`: moldura com logo para cadastro, login e recuperação de senha.
+- `ui/StepList`: lista numerada de passos (`steps`) com linha de conexão; usada no tutorial de boas-vindas.
+- `ui/ChoiceCard`: cartão grande clicável com ícone, título e descrição para escolher entre opções; aceita `loading`.

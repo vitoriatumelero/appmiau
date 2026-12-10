@@ -1,0 +1,27 @@
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.item { position: relative; display: flex; gap: 14px; padding-bottom: 20px; }
+.item:last-child { padding-bottom: 0; }
+.item:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 17px;
+  top: 38px;
+  bottom: 2px;
+  width: 2px;
+  background: var(--color-primary-soft);
+}
+.number {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-strong);
+  color: var(--color-white);
+  font-family: var(--font-title);
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+.body { padding-top: 2px; }
+.title { font-size: 1rem; }
+.text { margin: 2px 0 0; font-size: 0.95rem; color: var(--color-text-muted); }
