@@ -35,7 +35,7 @@ export default function LoginPage() {
     setEnviando(true);
     try {
       await entrar(valores.email, valores.senha);
-      router.push("/");
+      router.push("/inicio");
     } catch (err) {
       setErroGeral(friendlyMessage(err));
       setEnviando(false);

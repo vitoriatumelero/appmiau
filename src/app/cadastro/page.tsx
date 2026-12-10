@@ -47,7 +47,7 @@ export default function CadastroPage() {
       <AuthLayout title="Conta criada!" subtitle="Que bom ter você no MiAu.">
         <div className={styles.success}>
           <p>Agora vamos encontrar o melhor match entre você e os animais das ONGs.</p>
-          <LinkButton href="/" fullWidth>
+          <LinkButton href="/inicio" fullWidth>
             Continuar
           </LinkButton>
         </div>
