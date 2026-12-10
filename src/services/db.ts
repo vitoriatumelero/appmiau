@@ -4,6 +4,8 @@ import { getDb, safely } from "./firebase";
 /** Coleções do Firestore. */
 export const COLLECTIONS = {
   users: "Users",
+  adotantes: "Adotantes",
+  ongs: "Ongs",
 } as const;
 
 export const lerDocumento = <T = DocumentData>(colecao: string, id: string) =>
