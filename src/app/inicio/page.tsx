@@ -47,8 +47,12 @@ export default function InicioPage() {
         if (!cancelado) setEstado("pronto");
       });
     } catch (err) {
-      setErro(friendlyMessage(err));
-      setEstado("pronto");
+      // Firebase não configurado: mostramos o aviso assim que possível.
+      queueMicrotask(() => {
+        if (cancelado) return;
+        setErro(friendlyMessage(err));
+        setEstado("pronto");
+      });
     }
     return () => {
       cancelado = true;
