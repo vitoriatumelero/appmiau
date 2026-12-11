@@ -1,8 +1,12 @@
+"use client";
+
 import Image from "next/image";
 import { LinkButton } from "@/components/ui";
+import { useRedirecionarSeLogado } from "@/lib/sessao/useRedirecionarSeLogado";
 import styles from "./page.module.css";
 
 export default function Home() {
+  useRedirecionarSeLogado();
   return (
     <main className={styles.page}>
       <Image src="/assets/img/logomiau.png" alt="MiAu" width={160} height={156} priority />
