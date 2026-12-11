@@ -1,0 +1,13 @@
+.page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 32px 16px;
+  text-align: center;
+}
+.title { font-size: 1.6rem; text-wrap: balance; }
+.text { margin: 0; max-width: 36ch; color: var(--color-text-muted); }
+.actions { width: 100%; max-width: 320px; }
