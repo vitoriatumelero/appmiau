@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { AuthLayout } from "@/components/layout/AuthLayout";
 import { Alert, Button, LinkButton, TextField } from "@/components/ui";
+import { useRedirecionarSeLogado } from "@/lib/sessao/useRedirecionarSeLogado";
 import { SENHA_MINIMA, validarCadastro, type CadastroErrors } from "@/lib/validation/cadastro";
 import { cadastrarUsuario } from "@/services/auth";
 import { friendlyMessage } from "@/services/firebase";
@@ -15,6 +16,7 @@ export default function CadastroPage() {
   const [erroGeral, setErroGeral] = useState("");
   const [sucesso, setSucesso] = useState(false);
   const [enviando, setEnviando] = useState(false);
+  useRedirecionarSeLogado(!enviando && !sucesso);
 
   const campo = (k: keyof typeof valores) => ({
     value: valores[k],

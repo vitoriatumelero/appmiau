@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { AuthLayout } from "@/components/layout/AuthLayout";
 import { Alert, Button, TextField } from "@/components/ui";
+import { useRedirecionarSeLogado } from "@/lib/sessao/useRedirecionarSeLogado";
 import { validarLogin, type LoginErrors } from "@/lib/validation/login";
 import { entrar } from "@/services/auth";
 import { friendlyMessage } from "@/services/firebase";
@@ -12,6 +13,7 @@ import styles from "./page.module.css";
 
 export default function LoginPage() {
   const router = useRouter();
+  useRedirecionarSeLogado();
   const [valores, setValores] = useState({ email: "", senha: "" });
   const [erros, setErros] = useState<LoginErrors>({});
   const [erroGeral, setErroGeral] = useState("");
