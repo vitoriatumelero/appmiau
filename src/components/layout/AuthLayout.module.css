@@ -3,6 +3,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   padding: 24px 16px 40px;
 }
 
@@ -15,3 +16,4 @@
 .subtitle { margin: 8px 0 0; color: var(--color-text-muted); }
 
 .footer { margin-top: 20px; text-align: center; }
+@media (max-width: 359px) { .page { padding-inline: 12px; } .title { font-size: 1.4rem; } }
