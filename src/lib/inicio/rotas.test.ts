@@ -25,3 +25,20 @@ describe("PASSOS_TUTORIAL", () => {
     });
   });
 });
+
+describe("fluxo da semana 1", () => {
+  it("todos os destinos depois do início são rotas diferentes e absolutas", () => {
+    const destinos = [
+      destinoDoPerfil("adotante", false),
+      destinoDoPerfil("adotante", true),
+      destinoDoPerfil("ong", false),
+      destinoDoPerfil("ong", true),
+    ];
+    expect(new Set(destinos).size).toBe(4);
+    destinos.forEach((d) => expect(d.startsWith("/")).toBe(true));
+  });
+  it("o login e o início não se confundem", () => {
+    expect(ROTAS.login).toBe("/login");
+    expect(ROTAS.inicio).toBe("/inicio");
+  });
+});
