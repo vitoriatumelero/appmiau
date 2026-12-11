@@ -102,7 +102,7 @@ export default function InicioPage() {
           priority
           className={styles.logo}
         />
-        <h1 className={styles.title}>{nome ? `Olá, ${nome}! Bem-vinda ao MiAu` : "Bem-vindo ao MiAu"}</h1>
+        <h1 className={styles.title}>{nome ? `Olá, ${nome}! Que bom ter você no MiAu` : "Que bom ter você no MiAu"}</h1>
         <p className={styles.subtitle}>
           Em 5 passos simples, você encontra o animal mais compatível com a sua vida.
         </p>
