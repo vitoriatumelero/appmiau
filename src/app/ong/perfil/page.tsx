@@ -177,7 +177,7 @@ export default function PerfilOngPage() {
               onSelect={escolherLogo}
               onRemove={removerLogo}
             />
-            <TextField label="Nome da ONG" autoComplete="organization" placeholder="Ex.: ONG Patinhas Felizes" {...campo("nome")} />
+            <TextField label="Nome da ONG" autoComplete="organization" placeholder="Ex.: ONG Patinhas Felizes" maxLength={80} {...campo("nome")} />
           </Card>
 
           <Card className={styles.section}>
@@ -210,7 +210,7 @@ export default function PerfilOngPage() {
             <p className={styles.sectionText}>Aparecem na tela de doações para quem quiser ajudar.</p>
             <TextField
               label="Chave Pix"
-              placeholder="E-mail, telefone, CPF/CNPJ ou chave aleatória"
+              placeholder="E-mail, telefone, CPF/CNPJ ou chave aleatória" maxLength={80}
               autoCapitalize="none"
               {...campo("chavePix")}
             />
@@ -218,6 +218,7 @@ export default function PerfilOngPage() {
               label="Endereço para entrega de doações"
               placeholder="Rua, número, bairro, cidade e horários de atendimento"
               hint="Ração, remédios, cobertores e outros itens físicos."
+              maxLength={300}
               {...campo("enderecoDoacoes")}
             />
           </Card>
