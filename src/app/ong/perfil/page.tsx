@@ -2,8 +2,13 @@
 
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
-import { Alert, Card } from "@/components/ui";
+import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
+import { Alert, Button, Card, ImageUpload, TextArea, TextField } from "@/components/ui";
+import { formatarTelefone } from "@/lib/ong/contato";
+import { validarArquivoLogo } from "@/lib/ong/logo";
+import { validarPerfilOng, type PerfilOngErrors, type PerfilOngInput } from "@/lib/validation/perfilOng";
+import { enviarLogoOng } from "@/services/storage";
+import { lerPerfilOng, salvarPerfilOng } from "@/services/ongs";
 import { ROTAS } from "@/lib/inicio/rotas";
 import { observarSessao } from "@/services/auth";
 import { friendlyMessage } from "@/services/firebase";
@@ -11,11 +16,28 @@ import styles from "./page.module.css";
 
 type Estado = "carregando" | "pronto";
 
+const VAZIO: PerfilOngInput = {
+  nome: "",
+  whatsapp: "",
+  instagram: "",
+  facebook: "",
+  site: "",
+  enderecoDoacoes: "",
+  chavePix: "",
+};
+
 export default function PerfilOngPage() {
   const router = useRouter();
   const [estado, setEstado] = useState<Estado>("carregando");
   const [uid, setUid] = useState("");
   const [erro, setErro] = useState("");
+  const [valores, setValores] = useState<PerfilOngInput>(VAZIO);
+  const [erros, setErros] = useState<PerfilOngErrors>({});
+  const [logoUrl, setLogoUrl] = useState("");
+  const [logoArquivo, setLogoArquivo] = useState<File | null>(null);
+  const [erroLogo, setErroLogo] = useState("");
+  const [enviando, setEnviando] = useState(false);
+  const [salvo, setSalvo] = useState(false);
 
   useEffect(() => {
     let cancelado = false;
@@ -28,7 +50,26 @@ export default function PerfilOngPage() {
           return;
         }
         setUid(user.uid);
-        setEstado("pronto");
+        lerPerfilOng(user.uid)
+          .then((perfil) => {
+            if (cancelado || !perfil) return;
+            setValores({
+              nome: perfil.nome,
+              whatsapp: formatarTelefone(perfil.whatsapp),
+              instagram: perfil.instagram ?? "",
+              facebook: perfil.facebook ?? "",
+              site: perfil.site ?? "",
+              enderecoDoacoes: perfil.enderecoDoacoes,
+              chavePix: perfil.chavePix,
+            });
+            setLogoUrl(perfil.logoUrl ?? "");
+          })
+          .catch((err) => {
+            if (!cancelado) setErro(friendlyMessage(err));
+          })
+          .finally(() => {
+            if (!cancelado) setEstado("pronto");
+          });
       });
     } catch (err) {
       queueMicrotask(() => {
@@ -42,6 +83,54 @@ export default function PerfilOngPage() {
       cancelar();
     };
   }, [router]);
+
+  const campo = (k: keyof PerfilOngInput) => ({
+    value: valores[k],
+    error: erros[k],
+    onChange: (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+      const valor = k === "whatsapp" ? formatarTelefone(e.target.value) : e.target.value;
+      setValores((v) => ({ ...v, [k]: valor }));
+      setSalvo(false);
+      if (erros[k]) setErros((atual) => ({ ...atual, [k]: undefined }));
+    },
+  });
+
+  function escolherLogo(arquivo: File) {
+    const problema = validarArquivoLogo(arquivo);
+    setErroLogo(problema ?? "");
+    if (problema) return;
+    setLogoArquivo(arquivo);
+    setLogoUrl(URL.createObjectURL(arquivo));
+    setSalvo(false);
+  }
+
+  function removerLogo() {
+    setLogoArquivo(null);
+    setLogoUrl("");
+    setErroLogo("");
+    setSalvo(false);
+  }
+
+  async function enviar(e: FormEvent) {
+    e.preventDefault();
+    setErro("");
+    setSalvo(false);
+    const novosErros = validarPerfilOng(valores);
+    setErros(novosErros);
+    if (Object.keys(novosErros).length > 0) return;
+    setEnviando(true);
+    try {
+      const urlFinal = logoArquivo ? await enviarLogoOng(uid, logoArquivo) : logoUrl;
+      const perfil = await salvarPerfilOng(uid, valores, urlFinal);
+      setLogoUrl(perfil.logoUrl ?? "");
+      setLogoArquivo(null);
+      setSalvo(true);
+    } catch (err) {
+      setErro(friendlyMessage(err));
+    } finally {
+      setEnviando(false);
+    }
+  }
 
   if (estado === "carregando") {
     return (
@@ -62,13 +151,71 @@ export default function PerfilOngPage() {
         <p className={styles.subtitle}>Conte quem vocês são para que adotantes e doadores confiem e encontrem vocês.</p>
       </header>
       <div className={styles.content}>
-        {erro ? (
-          <Alert>{erro}</Alert>
-        ) : (
-          <Card>
-            <p data-uid={uid}>Em breve: formulário.</p>
+        <form onSubmit={enviar} noValidate className={styles.form}>
+          <Card className={styles.section}>
+            <h2 className={styles.sectionTitle}>Identidade</h2>
+            <ImageUpload
+              label="Logo da ONG"
+              previewUrl={logoUrl}
+              placeholder="🏠"
+              hint="PNG, JPG ou WebP com até 2 MB."
+              error={erroLogo}
+              onSelect={escolherLogo}
+              onRemove={removerLogo}
+            />
+            <TextField label="Nome da ONG" autoComplete="organization" placeholder="Ex.: ONG Patinhas Felizes" {...campo("nome")} />
           </Card>
-        )}
+
+          <Card className={styles.section}>
+            <h2 className={styles.sectionTitle}>Contato</h2>
+            <p className={styles.sectionText}>Os adotantes vão falar com vocês por este WhatsApp.</p>
+            <TextField
+              label="WhatsApp"
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              placeholder="(11) 98765-4321"
+              {...campo("whatsapp")}
+            />
+            <div className={styles.row}>
+              <TextField label="Instagram (opcional)" placeholder="@suaong" autoCapitalize="none" {...campo("instagram")} />
+              <TextField label="Facebook (opcional)" placeholder="suaong" autoCapitalize="none" {...campo("facebook")} />
+            </div>
+            <TextField
+              label="Site (opcional)"
+              type="url"
+              inputMode="url"
+              placeholder="suaong.org.br"
+              autoCapitalize="none"
+              {...campo("site")}
+            />
+          </Card>
+
+          <Card className={styles.section}>
+            <h2 className={styles.sectionTitle}>Doações</h2>
+            <p className={styles.sectionText}>Aparecem na tela de doações para quem quiser ajudar.</p>
+            <TextField
+              label="Chave Pix"
+              placeholder="E-mail, telefone, CPF/CNPJ ou chave aleatória"
+              autoCapitalize="none"
+              {...campo("chavePix")}
+            />
+            <TextArea
+              label="Endereço para entrega de doações"
+              placeholder="Rua, número, bairro, cidade e horários de atendimento"
+              hint="Ração, remédios, cobertores e outros itens físicos."
+              {...campo("enderecoDoacoes")}
+            />
+          </Card>
+
+          {erro && <Alert>{erro}</Alert>}
+          {salvo && <Alert tone="success">Perfil da ONG salvo com sucesso! 🐾</Alert>}
+          <div className={styles.actions}>
+            <Button type="submit" fullWidth loading={enviando}>
+              {enviando ? "Salvando..." : "Salvar perfil"}
+            </Button>
+          </div>
+        </form>
       </div>
     </main>
   );
