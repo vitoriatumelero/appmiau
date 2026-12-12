@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
-import { Alert, Button, Card, ImageUpload, TextArea, TextField } from "@/components/ui";
+import { Alert, Button, Card, ImageUpload, LinkButton, TextArea, TextField } from "@/components/ui";
 import { formatarTelefone } from "@/lib/ong/contato";
 import { validarArquivoLogo } from "@/lib/ong/logo";
 import { validarPerfilOng, type PerfilOngErrors, type PerfilOngInput } from "@/lib/validation/perfilOng";
@@ -214,6 +214,9 @@ export default function PerfilOngPage() {
             <Button type="submit" fullWidth loading={enviando}>
               {enviando ? "Salvando..." : "Salvar perfil"}
             </Button>
+            <LinkButton href={ROTAS.inicio} variant="ghost" fullWidth>
+              Voltar para o início
+            </LinkButton>
           </div>
         </form>
       </div>
