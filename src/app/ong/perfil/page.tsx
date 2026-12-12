@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { Alert, Button, Card, ImageUpload, LinkButton, TextArea, TextField } from "@/components/ui";
 import { formatarTelefone } from "@/lib/ong/contato";
 import { validarArquivoLogo } from "@/lib/ong/logo";
@@ -38,6 +38,14 @@ export default function PerfilOngPage() {
   const [erroLogo, setErroLogo] = useState("");
   const [enviando, setEnviando] = useState(false);
   const [salvo, setSalvo] = useState(false);
+  const previaLocal = useRef("");
+
+  // Libera a memória da prévia local quando ela é trocada ou a tela fecha.
+  useEffect(() => {
+    return () => {
+      if (previaLocal.current) URL.revokeObjectURL(previaLocal.current);
+    };
+  }, []);
 
   useEffect(() => {
     let cancelado = false;
@@ -99,8 +107,10 @@ export default function PerfilOngPage() {
     const problema = validarArquivoLogo(arquivo);
     setErroLogo(problema ?? "");
     if (problema) return;
+    if (previaLocal.current) URL.revokeObjectURL(previaLocal.current);
+    previaLocal.current = URL.createObjectURL(arquivo);
     setLogoArquivo(arquivo);
-    setLogoUrl(URL.createObjectURL(arquivo));
+    setLogoUrl(previaLocal.current);
     setSalvo(false);
   }
 
