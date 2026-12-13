@@ -77,10 +77,15 @@ export default function PainelOngPage() {
 
   if (estado === "carregando") {
     return (
-      <main className={styles.page}>
-        <div className={styles.loading} role="status">
-          <span className={styles.spinner} aria-hidden="true" />
-          <p>Carregando o painel da ONG...</p>
+      <main className={styles.page} aria-busy="true">
+        <p className={styles.srOnly} role="status">
+          Carregando o painel da ONG...
+        </p>
+        <div className={styles.content}>
+          <Skeleton size="title" />
+          <Skeleton size="image" />
+          <Skeleton size="line" />
+          <Skeleton size="line" />
         </div>
       </main>
     );
