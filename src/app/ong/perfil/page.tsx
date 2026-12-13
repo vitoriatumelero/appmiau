@@ -229,8 +229,8 @@ export default function PerfilOngPage() {
             <Button type="submit" fullWidth loading={enviando}>
               {enviando ? "Salvando..." : "Salvar perfil"}
             </Button>
-            <LinkButton href={ROTAS.inicio} variant="ghost" fullWidth>
-              Voltar para o início
+            <LinkButton href={ROTAS.ong.painel} variant="ghost" fullWidth>
+              Voltar para o painel
             </LinkButton>
           </div>
         </form>
