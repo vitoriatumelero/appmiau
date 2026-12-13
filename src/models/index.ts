@@ -23,3 +23,21 @@ export interface OngDoc {
   logoUrl?: string;
   atualizadoEm?: number;
 }
+
+export type Especie = "cachorro" | "gato";
+export type Porte = "P" | "M" | "G";
+export type FaixaEtaria = "filhote" | "adulto" | "idoso";
+export type StatusAnimal = "disponivel" | "adotado";
+
+/** Animal cadastrado por uma ONG (coleção Animais). */
+export interface AnimalDoc {
+  id: string;
+  ongUid: string;
+  nome: string;
+  especie: Especie;
+  porte: Porte;
+  faixaEtaria: FaixaEtaria;
+  fotoUrl?: string;
+  status: StatusAnimal;
+  criadoEm?: number;
+}
