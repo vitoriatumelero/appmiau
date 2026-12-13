@@ -1,4 +1,4 @@
-import { doc, getDoc, setDoc, type DocumentData } from "firebase/firestore";
+import { collection, doc, getDoc, getDocs, query, setDoc, where, type DocumentData } from "firebase/firestore";
 import { getDb, safely } from "./firebase";
 
 /** Coleções do Firestore. */
@@ -6,6 +6,7 @@ export const COLLECTIONS = {
   users: "Users",
   adotantes: "Adotantes",
   ongs: "Ongs",
+  animais: "Animais",
 } as const;
 
 export const lerDocumento = <T = DocumentData>(colecao: string, id: string) =>
@@ -16,3 +17,10 @@ export const lerDocumento = <T = DocumentData>(colecao: string, id: string) =>
 
 export const salvarDocumento = (colecao: string, id: string, dados: DocumentData) =>
   safely(() => setDoc(doc(getDb(), colecao, id), dados, { merge: true }));
+
+/** Lista os documentos de uma coleção cujo campo é igual ao valor informado. */
+export const listarPorCampo = <T = DocumentData>(colecao: string, campo: string, valor: string) =>
+  safely(async () => {
+    const snap = await getDocs(query(collection(getDb(), colecao), where(campo, "==", valor)));
+    return snap.docs.map((d) => d.data() as T);
+  });
