@@ -109,16 +109,16 @@ export default function PainelOngPage() {
 
         <dl className={styles.stats} aria-label="Resumo dos animais">
           <div className={styles.stat}>
-            <dd className={styles.statValue}>{resumo.disponiveis}</dd>
             <dt className={styles.statLabel}>Disponíveis</dt>
+            <dd className={styles.statValue}>{resumo.disponiveis}</dd>
           </div>
           <div className={styles.stat}>
-            <dd className={styles.statValue}>{resumo.adotados}</dd>
             <dt className={styles.statLabel}>Adotados</dt>
+            <dd className={styles.statValue}>{resumo.adotados}</dd>
           </div>
           <div className={styles.stat}>
-            <dd className={styles.statValue}>{resumo.total}</dd>
             <dt className={styles.statLabel}>No total</dt>
+            <dd className={styles.statValue}>{resumo.total}</dd>
           </div>
         </dl>
 

@@ -27,7 +27,8 @@
 .content { width: 100%; max-width: 640px; display: grid; gap: 28px; }
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0; }
 .stat {
-  display: grid;
+  display: flex;
+  flex-direction: column-reverse;
   gap: 2px;
   padding: 14px 8px;
   text-align: center;
