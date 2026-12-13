@@ -1,0 +1,13 @@
+.skeleton {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(90deg, var(--color-secondary) 25%, var(--color-primary-soft) 50%, var(--color-secondary) 75%);
+  background-size: 200% 100%;
+  animation: brilho 1.4s ease-in-out infinite;
+}
+@keyframes brilho { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
+.line { height: 14px; }
+.title { height: 22px; width: 60%; }
+.image { height: 160px; border-radius: var(--radius-md); }
