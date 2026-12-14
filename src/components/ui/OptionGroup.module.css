@@ -29,3 +29,4 @@
 .invalid .card { border-color: var(--color-error); }
 .hint { font-size: 0.85rem; color: var(--color-text-muted); }
 .error { font-size: 0.85rem; color: var(--color-error); font-weight: 600; }
+@media (max-width: 400px) { .options { grid-template-columns: 1fr 1fr; } }
