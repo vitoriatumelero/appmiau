@@ -30,3 +30,5 @@
 .hint { font-size: 0.85rem; color: var(--color-text-muted); }
 .error { font-size: 0.85rem; color: var(--color-error); font-weight: 600; }
 @media (max-width: 400px) { .options { grid-template-columns: 1fr 1fr; } }
+.input:checked + .card::after { content: "✓"; font-weight: 800; }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } }
