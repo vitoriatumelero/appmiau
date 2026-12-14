@@ -16,6 +16,9 @@ const animal = (id: string, status: AnimalDoc["status"], criadoEm: number): Anim
   especie: "gato",
   porte: "P",
   faixaEtaria: "adulto",
+  nivelEnergia: "moderado",
+  pelagem: "curta",
+  descricao: "",
   status,
   criadoEm,
 });

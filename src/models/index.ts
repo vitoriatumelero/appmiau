@@ -28,6 +28,8 @@ export type Especie = "cachorro" | "gato";
 export type Porte = "P" | "M" | "G";
 export type FaixaEtaria = "filhote" | "adulto" | "idoso";
 export type StatusAnimal = "disponivel" | "adotado";
+export type NivelEnergia = "calmo" | "moderado" | "ativo";
+export type Pelagem = "curta" | "media" | "longa" | "sem_pelo";
 
 /** Animal cadastrado por uma ONG (coleção Animais). */
 export interface AnimalDoc {
@@ -37,6 +39,9 @@ export interface AnimalDoc {
   especie: Especie;
   porte: Porte;
   faixaEtaria: FaixaEtaria;
+  nivelEnergia: NivelEnergia;
+  pelagem: Pelagem;
+  descricao: string;
   fotoUrl?: string;
   status: StatusAnimal;
   criadoEm?: number;
