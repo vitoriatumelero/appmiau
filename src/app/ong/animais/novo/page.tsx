@@ -206,6 +206,35 @@ export default function NovoAnimalPage() {
             />
           </Card>
 
+          <Card className={styles.section}>
+            <h2 className={styles.sectionTitle}>Jeitinho e pelagem</h2>
+            <OptionGroup
+              legend="Nível de energia"
+              hint="Ajuda a combinar o animal com a rotina de quem vai adotar."
+              options={[
+                { value: "calmo", label: "Calmo", icon: "😴" },
+                { value: "moderado", label: "Moderado", icon: "🙂" },
+                { value: "ativo", label: "Muito ativo", icon: "⚡" },
+              ]}
+              value={valores.nivelEnergia}
+              error={erros.nivelEnergia}
+              onChange={(v) => alterar("nivelEnergia", v)}
+            />
+            <OptionGroup
+              legend="Tipo de pelagem"
+              hint="Importante para quem tem alergia ou não quer pelo pela casa."
+              options={[
+                { value: "curta", label: "Curto" },
+                { value: "media", label: "Médio" },
+                { value: "longa", label: "Longo" },
+                { value: "sem_pelo", label: "Sem pelo" },
+              ]}
+              value={valores.pelagem}
+              error={erros.pelagem}
+              onChange={(v) => alterar("pelagem", v)}
+            />
+          </Card>
+
           {erro && <Alert>{erro}</Alert>}
           <div className={styles.actions}>
             <Button type="submit" fullWidth loading={enviando}>
