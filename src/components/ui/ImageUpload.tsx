@@ -11,6 +11,8 @@ interface ImageUploadProps {
   accept?: string;
   hint?: string;
   error?: string;
+  /** Formato da prévia: círculo (padrão, ideal para logos) ou retângulo (fotos de animais). */
+  shape?: "round" | "wide";
   onSelect: (arquivo: File) => void;
   onRemove?: () => void;
 }
@@ -22,6 +24,7 @@ export function ImageUpload({
   accept = "image/png,image/jpeg,image/webp",
   hint,
   error,
+  shape = "round",
   onSelect,
   onRemove,
 }: ImageUploadProps) {
@@ -41,7 +44,7 @@ export function ImageUpload({
         {label}
       </span>
       <div className={styles.row}>
-        <div className={styles.preview} aria-hidden="true">
+        <div className={[styles.preview, shape === "wide" && styles.wide].filter(Boolean).join(" ")} aria-hidden="true">
           {previewUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={previewUrl} alt="" />
