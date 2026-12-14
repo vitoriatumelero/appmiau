@@ -170,6 +170,42 @@ export default function NovoAnimalPage() {
             <TextField label="Nome" placeholder="Ex.: Branquinha" maxLength={40} autoComplete="off" {...texto("nome")} />
           </Card>
 
+          <Card className={styles.section}>
+            <h2 className={styles.sectionTitle}>Espécie e porte</h2>
+            <OptionGroup
+              legend="Espécie"
+              options={[
+                { value: "cachorro", label: "Cachorro", icon: "🐶" },
+                { value: "gato", label: "Gato", icon: "🐱" },
+              ]}
+              value={valores.especie}
+              error={erros.especie}
+              onChange={(v) => alterar("especie", v)}
+            />
+            <OptionGroup
+              legend="Porte"
+              options={[
+                { value: "P", label: "Pequeno" },
+                { value: "M", label: "Médio" },
+                { value: "G", label: "Grande" },
+              ]}
+              value={valores.porte}
+              error={erros.porte}
+              onChange={(v) => alterar("porte", v)}
+            />
+            <OptionGroup
+              legend="Faixa etária"
+              options={[
+                { value: "filhote", label: "Filhote" },
+                { value: "adulto", label: "Adulto" },
+                { value: "idoso", label: "Idoso" },
+              ]}
+              value={valores.faixaEtaria}
+              error={erros.faixaEtaria}
+              onChange={(v) => alterar("faixaEtaria", v)}
+            />
+          </Card>
+
           {erro && <Alert>{erro}</Alert>}
           <div className={styles.actions}>
             <Button type="submit" fullWidth loading={enviando}>
