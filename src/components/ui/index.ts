@@ -6,6 +6,7 @@ export { Card } from "./Card";
 export { ChoiceCard } from "./ChoiceCard";
 export { EmptyState } from "./EmptyState";
 export { ImageUpload } from "./ImageUpload";
+export { OptionGroup, type Option } from "./OptionGroup";
 export { PetCard } from "./PetCard";
 export { Skeleton } from "./Skeleton";
 export { StepList } from "./StepList";
