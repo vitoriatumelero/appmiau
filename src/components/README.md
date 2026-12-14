@@ -8,7 +8,7 @@ Componentes de UI reutilizáveis. Toda tela nova deve usar estes componentes e a
 - `ui/StepList`: lista numerada de passos (`steps`) com linha de conexão; usada no tutorial de boas-vindas.
 - `ui/ChoiceCard`: cartão grande clicável com ícone, título e descrição para escolher entre opções; aceita `loading`.
 - `ui/TextArea`: campo de texto longo com rótulo, `hint` e `error` (mesma acessibilidade do `TextField`).
-- `ui/ImageUpload`: seletor de imagem com prévia circular (`previewUrl`), botão de trocar/remover e `error`; devolve o arquivo em `onSelect`.
+- `ui/ImageUpload`: seletor de imagem com prévia circular (`previewUrl`), botão de trocar/remover e `error` e `shape` (`round` ou `wide`); devolve o arquivo em `onSelect`.
 - `ui/Badge`: etiqueta pequena com `tone` `neutral`, `primary` ou `success` (status e características).
 - `ui/EmptyState`: estado vazio com `icon`, `title`, `description` e `action` opcional.
 - `ui/Skeleton`: bloco de carregamento animado; `size` `line`, `title` ou `image`. Respeita `prefers-reduced-motion`.
