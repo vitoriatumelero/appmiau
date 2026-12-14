@@ -1,4 +1,4 @@
-import type { AnimalDoc, Especie, FaixaEtaria, Porte, StatusAnimal } from "@/models";
+import type { AnimalDoc, Especie, FaixaEtaria, NivelEnergia, Pelagem, Porte, StatusAnimal } from "@/models";
 
 export const ROTULO_ESPECIE: Record<Especie, string> = {
   cachorro: "Cachorro",
@@ -20,6 +20,19 @@ export const ROTULO_FAIXA: Record<FaixaEtaria, string> = {
 export const ROTULO_STATUS: Record<StatusAnimal, string> = {
   disponivel: "Disponível",
   adotado: "Adotado",
+};
+
+export const ROTULO_ENERGIA: Record<NivelEnergia, string> = {
+  calmo: "Calmo",
+  moderado: "Moderado",
+  ativo: "Muito ativo",
+};
+
+export const ROTULO_PELAGEM: Record<Pelagem, string> = {
+  curta: "Pelo curto",
+  media: "Pelo médio",
+  longa: "Pelo longo",
+  sem_pelo: "Sem pelo",
 };
 
 export const EMOJI_ESPECIE: Record<Especie, string> = {
