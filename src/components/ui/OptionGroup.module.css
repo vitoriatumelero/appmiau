@@ -1,0 +1,31 @@
+.group { margin: 0; padding: 0; border: 0; min-width: 0; display: grid; gap: 8px; }
+.legend { padding: 0; font-weight: 700; font-size: 0.95rem; }
+.options { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; }
+.option { position: relative; display: block; }
+.input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.card {
+  min-height: 48px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  font-weight: 600;
+  line-height: 1.25;
+  border: 2px solid var(--color-secondary);
+  border-radius: var(--radius-sm);
+  background: var(--color-white);
+  transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+}
+.icon { font-size: 1.3rem; }
+.option:hover .card { border-color: var(--color-primary); }
+.input:focus-visible + .card { border-color: var(--color-primary-strong); box-shadow: var(--focus-ring); }
+.input:checked + .card {
+  border-color: var(--color-primary-strong);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-stronger);
+}
+.invalid .card { border-color: var(--color-error); }
+.hint { font-size: 0.85rem; color: var(--color-text-muted); }
+.error { font-size: 0.85rem; color: var(--color-error); font-weight: 600; }
