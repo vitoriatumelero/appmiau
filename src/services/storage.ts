@@ -9,3 +9,12 @@ export const enviarLogoOng = (uid: string, arquivo: File) =>
     await uploadBytes(destino, arquivo, { contentType: arquivo.type });
     return getDownloadURL(destino);
   });
+
+/** Envia a foto de um animal para o Storage e devolve o endereço público da imagem. */
+export const enviarFotoAnimal = (ongUid: string, animalId: string, arquivo: File) =>
+  safely(async () => {
+    const extensao = arquivo.type === "image/png" ? "png" : arquivo.type === "image/webp" ? "webp" : "jpg";
+    const destino = ref(getStorageClient(), `animais/${ongUid}/${animalId}.${extensao}`);
+    await uploadBytes(destino, arquivo, { contentType: arquivo.type });
+    return getDownloadURL(destino);
+  });
