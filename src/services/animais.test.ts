@@ -1,12 +1,15 @@
 import { describe, expect, it, vi } from "vitest";
 
 const listarPorCampo = vi.fn();
+const salvarDocumento = vi.fn().mockResolvedValue(undefined);
 vi.mock("./db", () => ({
   COLLECTIONS: { animais: "Animais" },
   listarPorCampo: (...args: unknown[]) => listarPorCampo(...args),
+  novoIdDocumento: vi.fn().mockResolvedValue("novo-id"),
+  salvarDocumento: (...args: unknown[]) => salvarDocumento(...args),
 }));
 
-import { listarAnimaisDaOng, ordenarAnimais } from "./animais";
+import { criarAnimal, gerarIdAnimal, listarAnimaisDaOng, ordenarAnimais } from "./animais";
 import type { AnimalDoc } from "@/models";
 
 const animal = (id: string, status: AnimalDoc["status"], criadoEm: number): AnimalDoc => ({
@@ -38,5 +41,33 @@ describe("animais da ONG", () => {
     const lista = await listarAnimaisDaOng("o1");
     expect(listarPorCampo).toHaveBeenCalledWith("Animais", "ongUid", "o1");
     expect(lista).toHaveLength(1);
+  });
+});
+
+describe("criarAnimal", () => {
+  const dados = {
+    nome: "  Bella   Luna ",
+    especie: "cachorro" as const,
+    porte: "M" as const,
+    faixaEtaria: "filhote" as const,
+    nivelEnergia: "ativo" as const,
+    pelagem: "longa" as const,
+    descricao: "  Brincalhona e carinhosa.  ",
+  };
+
+  it("salva o animal limpo e disponível", async () => {
+    const criado = await criarAnimal("o1", "a1", dados);
+    expect(salvarDocumento).toHaveBeenCalledWith("Animais", "a1", criado);
+    expect(criado).toMatchObject({ id: "a1", ongUid: "o1", nome: "Bella Luna", status: "disponivel", descricao: "Brincalhona e carinhosa." });
+    expect(criado.fotoUrl).toBeUndefined();
+  });
+
+  it("guarda a foto quando ela existe", async () => {
+    const criado = await criarAnimal("o1", "a1", dados, "https://img/a1.jpg");
+    expect(criado.fotoUrl).toBe("https://img/a1.jpg");
+  });
+
+  it("gera o identificador na coleção de animais", async () => {
+    await expect(gerarIdAnimal()).resolves.toBe("novo-id");
   });
 });
