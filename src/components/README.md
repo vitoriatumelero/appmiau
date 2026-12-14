@@ -14,3 +14,4 @@ Componentes de UI reutilizáveis. Toda tela nova deve usar estes componentes e a
 - `ui/Skeleton`: bloco de carregamento animado; `size` `line`, `title` ou `image`. Respeita `prefers-reduced-motion`.
 - `ui/PetCard`: cartão do animal (foto ou emoji, nome, resumo e status); vira link quando recebe `href`.
 - `ui/ActionTile`: atalho em cartão com ícone, título e descrição, usado nos painéis.
+- `ui/OptionGroup`: escolha de uma opção entre poucas (`legend`, `options` com `value`, `label` e `icon`, `value`, `onChange`); usa botões de rádio reais, com `hint` e `error` acessíveis.
