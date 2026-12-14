@@ -6,7 +6,7 @@ import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "r
 import { Alert, Button, Card, ImageUpload, LinkButton, OptionGroup, TextArea, TextField } from "@/components/ui";
 import { ROTAS } from "@/lib/inicio/rotas";
 import { validarFotoAnimal } from "@/lib/pets/foto";
-import { validarAnimal, type AnimalErrors, type AnimalInput } from "@/lib/validation/animal";
+import { LIMITE_DESCRICAO, validarAnimal, type AnimalErrors, type AnimalInput } from "@/lib/validation/animal";
 import { criarAnimal, gerarIdAnimal } from "@/services/animais";
 import { observarSessao } from "@/services/auth";
 import { friendlyMessage } from "@/services/firebase";
@@ -232,6 +232,18 @@ export default function NovoAnimalPage() {
               value={valores.pelagem}
               error={erros.pelagem}
               onChange={(v) => alterar("pelagem", v)}
+            />
+          </Card>
+
+          <Card className={styles.section}>
+            <h2 className={styles.sectionTitle}>Sobre o animal</h2>
+            <TextArea
+              label="Descrição"
+              rows={5}
+              placeholder="Conte como ele é: aparência, personalidade, como foi resgatado e o que gosta de fazer."
+              hint={`${valores.descricao.trim().length}/${LIMITE_DESCRICAO} letras`}
+              maxLength={LIMITE_DESCRICAO}
+              {...texto("descricao")}
             />
           </Card>
 
