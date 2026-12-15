@@ -181,6 +181,33 @@ export default function FichaAnimalPage() {
             )}
           </Card>
 
+          <Card className={styles.section}>
+            <h2 className={styles.sectionTitle}>Cuidados e características</h2>
+            <div className={styles.checks}>
+              <Checkbox
+                label="Possui alergia"
+                checked={valores.possuiAlergia}
+                onChange={(e) => marcar("possuiAlergia", e.target.checked)}
+              />
+              <Checkbox
+                label="Toma remédio ou vai ao veterinário com frequência"
+                checked={valores.tomaRemedio}
+                onChange={(e) => marcar("tomaRemedio", e.target.checked)}
+              />
+              <Checkbox
+                label="Animal especial"
+                description="Deficiência física ou sensorial (cego, amputado, paraplégico)."
+                checked={valores.animalEspecial}
+                onChange={(e) => marcar("animalEspecial", e.target.checked)}
+              />
+              <Checkbox
+                label="SRD (sem raça definida)"
+                checked={valores.srd}
+                onChange={(e) => marcar("srd", e.target.checked)}
+              />
+            </div>
+          </Card>
+
           {erro && <Alert>{erro}</Alert>}
           <div className={styles.actions}>
             <Button type="submit" fullWidth loading={salvando}>
