@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { AnimalDoc } from "@/models";
 import { EMOJI_ESPECIE, ROTULO_STATUS, resumoDoAnimal } from "@/lib/pets/rotulos";
+import { temCuidadosEspeciais } from "@/lib/pets/ficha";
 import { Badge } from "./Badge";
 import styles from "./PetCard.module.css";
 
@@ -28,7 +29,11 @@ export function PetCard({ animal, href }: PetCardProps) {
       <span className={styles.body}>
         <span className={styles.name}>{animal.nome}</span>
         <span className={styles.summary}>{resumoDoAnimal(animal)}</span>
-        <Badge tone={adotado ? "success" : "primary"}>{ROTULO_STATUS[animal.status]}</Badge>
+        <span className={styles.badges}>
+          <Badge tone={adotado ? "success" : "primary"}>{ROTULO_STATUS[animal.status]}</Badge>
+          {!animal.ficha && !adotado && <Badge>Ficha pendente</Badge>}
+          {temCuidadosEspeciais(animal.ficha) && <Badge tone="primary">Cuidados especiais</Badge>}
+        </span>
       </span>
     </>
   );

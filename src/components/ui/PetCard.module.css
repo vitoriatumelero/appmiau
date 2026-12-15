@@ -28,3 +28,4 @@
 .name { font-family: var(--font-title); font-weight: 700; font-size: 1.1rem; overflow-wrap: anywhere; }
 .summary { font-size: 0.9rem; color: var(--color-text-muted); }
 @media (prefers-reduced-motion: reduce) { .link { transition: none; } .link:hover { transform: none; } }
+.badges { display: flex; flex-wrap: wrap; gap: 6px; }
