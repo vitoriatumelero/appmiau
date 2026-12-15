@@ -156,6 +156,31 @@ export default function FichaAnimalPage() {
             )}
           </Card>
 
+          <Card className={styles.section}>
+            <h2 className={styles.sectionTitle}>Saúde geral</h2>
+            <div className={styles.checks}>
+              <Checkbox
+                label="Saudável"
+                description="Sem doenças conhecidas."
+                checked={valores.saudavel}
+                invalid={!!erros.saude}
+                onChange={(e) => marcar("saudavel", e.target.checked)}
+              />
+              <Checkbox
+                label="Possui alguma doença"
+                description="Ex.: FIV, FeLV, cinomose."
+                checked={valores.possuiDoenca}
+                invalid={!!erros.saude}
+                onChange={(e) => marcar("possuiDoenca", e.target.checked)}
+              />
+            </div>
+            {erros.saude && (
+              <p className={styles.error} role="alert">
+                {erros.saude}
+              </p>
+            )}
+          </Card>
+
           {erro && <Alert>{erro}</Alert>}
           <div className={styles.actions}>
             <Button type="submit" fullWidth loading={salvando}>
