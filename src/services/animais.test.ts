@@ -1,15 +1,17 @@
 import { describe, expect, it, vi } from "vitest";
 
 const listarPorCampo = vi.fn();
+const lerDocumento = vi.fn();
 const salvarDocumento = vi.fn().mockResolvedValue(undefined);
 vi.mock("./db", () => ({
   COLLECTIONS: { animais: "Animais" },
+  lerDocumento: (...args: unknown[]) => lerDocumento(...args),
   listarPorCampo: (...args: unknown[]) => listarPorCampo(...args),
   novoIdDocumento: vi.fn().mockResolvedValue("novo-id"),
   salvarDocumento: (...args: unknown[]) => salvarDocumento(...args),
 }));
 
-import { criarAnimal, gerarIdAnimal, listarAnimaisDaOng, ordenarAnimais } from "./animais";
+import { criarAnimal, gerarIdAnimal, lerAnimal, salvarFichaPet, listarAnimaisDaOng, ordenarAnimais } from "./animais";
 import type { AnimalDoc } from "@/models";
 
 const animal = (id: string, status: AnimalDoc["status"], criadoEm: number): AnimalDoc => ({
@@ -69,5 +71,30 @@ describe("criarAnimal", () => {
 
   it("gera o identificador na coleção de animais", async () => {
     await expect(gerarIdAnimal()).resolves.toBe("novo-id");
+  });
+});
+
+describe("ficha técnica", () => {
+  it("lê o animal na coleção de animais", async () => {
+    lerDocumento.mockResolvedValue(animal("a1", "disponivel", 1));
+    await expect(lerAnimal("a1")).resolves.toMatchObject({ id: "a1" });
+    expect(lerDocumento).toHaveBeenCalledWith("Animais", "a1");
+  });
+
+  it("salva a ficha dentro do animal, com as observações limpas", async () => {
+    const ficha = await salvarFichaPet("a1", {
+      castradoVacinado: true,
+      naoCastrado: false,
+      possuiDoenca: true,
+      saudavel: false,
+      srd: true,
+      possuiAlergia: false,
+      tomaRemedio: true,
+      animalEspecial: false,
+      observacoes: "  FIV positivo, toma suplemento.  ",
+    });
+    expect(ficha.observacoes).toBe("FIV positivo, toma suplemento.");
+    expect(ficha.atualizadoEm).toBeTypeOf("number");
+    expect(salvarDocumento).toHaveBeenLastCalledWith("Animais", "a1", { ficha });
   });
 });
