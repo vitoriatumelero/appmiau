@@ -128,7 +128,8 @@ export default function NovoAnimalPage() {
       const id = await gerarIdAnimal();
       const url = fotoArquivo ? await enviarFotoAnimal(uid, id, fotoArquivo) : undefined;
       await criarAnimal(uid, id, valores, url);
-      router.push(ROTAS.ong.painel);
+      // Em seguida, a ONG preenche a ficha técnica (FORM.PET) do animal recém-criado.
+      router.push(ROTAS.ong.fichaAnimal(id));
     } catch (err) {
       setErro(friendlyMessage(err));
       setEnviando(false);
