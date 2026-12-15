@@ -3,6 +3,7 @@ export { Alert } from "./Alert";
 export { Badge } from "./Badge";
 export { Button, LinkButton } from "./Button";
 export { Card } from "./Card";
+export { Checkbox } from "./Checkbox";
 export { ChoiceCard } from "./ChoiceCard";
 export { EmptyState } from "./EmptyState";
 export { ImageUpload } from "./ImageUpload";
