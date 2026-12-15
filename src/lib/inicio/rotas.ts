@@ -12,6 +12,7 @@ export const ROTAS = {
     perfil: "/ong/perfil",
     painel: "/ong",
     novoAnimal: "/ong/animais/novo",
+    fichaAnimal: (id: string) => `/ong/animais/${id}/ficha`,
     adotantes: "/ong/adotantes",
   },
 } as const;
