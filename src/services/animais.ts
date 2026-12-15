@@ -1,6 +1,7 @@
-import type { AnimalDoc, Especie, FaixaEtaria, NivelEnergia, Pelagem, Porte } from "@/models";
+import type { AnimalDoc, FichaPet, Especie, FaixaEtaria, NivelEnergia, Pelagem, Porte } from "@/models";
 import type { AnimalInput } from "@/lib/validation/animal";
-import { COLLECTIONS, listarPorCampo, novoIdDocumento, salvarDocumento } from "./db";
+import type { FichaInput } from "@/lib/validation/fichaPet";
+import { COLLECTIONS, lerDocumento, listarPorCampo, novoIdDocumento, salvarDocumento } from "./db";
 
 /** Lista os animais de uma ONG: disponíveis primeiro, depois os adotados, do mais novo ao mais antigo. */
 export async function listarAnimaisDaOng(ongUid: string): Promise<AnimalDoc[]> {
@@ -33,4 +34,13 @@ export function criarAnimal(ongUid: string, id: string, dados: AnimalInput, foto
     ...(fotoUrl ? { fotoUrl } : {}),
   };
   return salvarDocumento(COLLECTIONS.animais, id, animal).then(() => animal);
+}
+
+/** Busca um animal pelo identificador (ou null se não existir). */
+export const lerAnimal = (id: string) => lerDocumento<AnimalDoc>(COLLECTIONS.animais, id);
+
+/** Limpa o texto e guarda a ficha técnica (FORM.PET) dentro do documento do animal. */
+export function salvarFichaPet(animalId: string, dados: FichaInput) {
+  const ficha: FichaPet = { ...dados, observacoes: dados.observacoes.trim(), atualizadoEm: Date.now() };
+  return salvarDocumento(COLLECTIONS.animais, animalId, { ficha }).then(() => ficha);
 }
