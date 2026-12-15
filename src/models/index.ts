@@ -31,6 +31,21 @@ export type StatusAnimal = "disponivel" | "adotado";
 export type NivelEnergia = "calmo" | "moderado" | "ativo";
 export type Pelagem = "curta" | "media" | "longa" | "sem_pelo";
 
+/** Ficha técnica de saúde do animal (FORM.PET). */
+export interface FichaPet {
+  castradoVacinado: boolean;
+  naoCastrado: boolean;
+  possuiDoenca: boolean;
+  saudavel: boolean;
+  srd: boolean;
+  possuiAlergia: boolean;
+  tomaRemedio: boolean;
+  animalEspecial: boolean;
+  /** Doenças, alergias, remédios e cuidados necessários. */
+  observacoes: string;
+  atualizadoEm?: number;
+}
+
 /** Animal cadastrado por uma ONG (coleção Animais). */
 export interface AnimalDoc {
   id: string;
@@ -44,5 +59,6 @@ export interface AnimalDoc {
   descricao: string;
   fotoUrl?: string;
   status: StatusAnimal;
+  ficha?: FichaPet;
   criadoEm?: number;
 }
