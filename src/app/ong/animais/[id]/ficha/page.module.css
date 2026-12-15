@@ -30,3 +30,5 @@
 @keyframes giro { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2s; } }
 @media (min-width: 768px) { .page { padding-top: 48px; } .title { font-size: 1.8rem; } .checks { grid-template-columns: 1fr 1fr; } }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.error { margin: 0; font-size: 0.85rem; color: var(--color-error); font-weight: 600; }
