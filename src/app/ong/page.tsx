@@ -150,7 +150,7 @@ export default function PainelOngPage() {
             <ul className={styles.list}>
               {animais.map((animal) => (
                 <li key={animal.id}>
-                  <PetCard animal={animal} />
+                  <PetCard animal={animal} href={animal.ficha ? undefined : ROTAS.ong.fichaAnimal(animal.id)} />
                 </li>
               ))}
             </ul>
