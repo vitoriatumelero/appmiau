@@ -128,7 +128,7 @@ export default function FichaAnimalPage() {
     <main className={styles.page}>
       <header className={styles.header}>
         <Image src="/assets/img/logomiau.png" alt="MiAu" width={80} height={78} priority className={styles.logo} />
-        <h1 className={styles.title}>Ficha técnica</h1>
+        <h1 className={styles.title}>{animal.ficha ? "Atualizar ficha técnica" : "Ficha técnica"}</h1>
         <p className={styles.pet}>
           <span aria-hidden="true">{EMOJI_ESPECIE[animal.especie]}</span>
           {animal.nome}
