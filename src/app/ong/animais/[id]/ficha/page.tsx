@@ -3,10 +3,10 @@
 import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
-import { Alert, Button, Card, Checkbox, LinkButton, Skeleton } from "@/components/ui";
+import { Alert, Button, Card, Checkbox, LinkButton, Skeleton, TextArea } from "@/components/ui";
 import { ROTAS } from "@/lib/inicio/rotas";
 import { EMOJI_ESPECIE } from "@/lib/pets/rotulos";
-import { FICHA_VAZIA, validarFicha, type FichaErrors, type FichaInput } from "@/lib/validation/fichaPet";
+import { FICHA_VAZIA, LIMITE_OBSERVACOES, exigeObservacoes, validarFicha, type FichaErrors, type FichaInput } from "@/lib/validation/fichaPet";
 import type { AnimalDoc } from "@/models";
 import { lerAnimal, salvarFichaPet } from "@/services/animais";
 import { observarSessao } from "@/services/auth";
@@ -206,6 +206,27 @@ export default function FichaAnimalPage() {
                 onChange={(e) => marcar("srd", e.target.checked)}
               />
             </div>
+          </Card>
+
+          <Card className={styles.section}>
+            <h2 className={styles.sectionTitle}>Detalhes de saúde</h2>
+            <TextArea
+              label="Doenças, alergias e cuidados"
+              rows={4}
+              maxLength={LIMITE_OBSERVACOES}
+              placeholder="Ex.: FIV positivo, assintomático. Precisa de ração hipoalergênica e consulta a cada 6 meses."
+              hint={
+                exigeObservacoes(valores)
+                  ? "Como você marcou cuidados especiais, conte os detalhes aqui."
+                  : `Opcional. ${valores.observacoes.trim().length}/${LIMITE_OBSERVACOES} letras.`
+              }
+              value={valores.observacoes}
+              error={erros.observacoes}
+              onChange={(e) => {
+                setValores((v) => ({ ...v, observacoes: e.target.value }));
+                setErros((atual) => ({ ...atual, observacoes: undefined }));
+              }}
+            />
           </Card>
 
           {erro && <Alert>{erro}</Alert>}
