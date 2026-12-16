@@ -12,10 +12,6 @@
 .subtitle { margin: 0; color: var(--color-text-muted); text-wrap: balance; }
 .content { width: 100%; max-width: 520px; }
 .form { display: grid; gap: 20px; }
-.section { display: grid; gap: 16px; }
-.sectionTitle { font-size: 1.1rem; }
-.sectionText { margin: -8px 0 0; color: var(--color-text-muted); font-size: 0.95rem; }
-.row { display: grid; gap: 16px; }
 .actions { display: grid; gap: 12px; }
 .loading { margin: auto; display: grid; justify-items: center; gap: 12px; color: var(--color-text-muted); }
 .spinner {
@@ -28,4 +24,4 @@
 }
 @keyframes giro { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2s; } }
-@media (min-width: 768px) { .page { padding-top: 48px; } .title { font-size: 1.8rem; } .row { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 768px) { .page { padding-top: 48px; } .title { font-size: 1.8rem; } }
