@@ -245,6 +245,18 @@ export default function EditarAnimalPage() {
             onRemoveFoto={fotoArquivo ? descartarFotoNova : undefined}
           />
 
+          <Card className={styles.status}>
+            <h2 className={styles.sectionTitle}>Ficha técnica</h2>
+            <p className={styles.statusText}>
+              {animal.ficha
+                ? "Saúde, castração e cuidados já foram informados. Atualize sempre que algo mudar."
+                : "Ainda falta preencher a ficha de saúde. Ela ajuda a encontrar a família preparada."}
+            </p>
+            <LinkButton href={ROTAS.ong.fichaAnimal(animal.id)} variant="secondary" fullWidth>
+              {animal.ficha ? "Atualizar a ficha técnica" : "Preencher a ficha técnica"}
+            </LinkButton>
+          </Card>
+
           {erro && <Alert>{erro}</Alert>}
           <div className={styles.actions}>
             <Button type="submit" fullWidth loading={salvando}>
