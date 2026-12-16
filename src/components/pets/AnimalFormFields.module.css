@@ -1,0 +1,8 @@
+.section {
+  display: grid;
+  gap: 16px;
+}
+
+.sectionTitle {
+  font-size: 1.1rem;
+}
