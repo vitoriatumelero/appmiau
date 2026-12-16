@@ -10,7 +10,7 @@ interface AnimalFormFieldsProps {
   fotoUrl: string;
   erroFoto: string;
   onSelectFoto: (arquivo: File) => void;
-  onRemoveFoto: () => void;
+  onRemoveFoto?: () => void;
 }
 
 /** Seções do formulário do animal, usadas no cadastro e na edição. */
