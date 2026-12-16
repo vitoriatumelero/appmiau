@@ -1,4 +1,4 @@
-import type { AnimalDoc, FichaPet, Especie, FaixaEtaria, NivelEnergia, Pelagem, Porte } from "@/models";
+import type { AnimalDoc, FichaPet, Especie, FaixaEtaria, NivelEnergia, Pelagem, Porte, StatusAnimal } from "@/models";
 import type { AnimalInput } from "@/lib/validation/animal";
 import type { FichaInput } from "@/lib/validation/fichaPet";
 import { COLLECTIONS, lerDocumento, listarPorCampo, novoIdDocumento, salvarDocumento } from "./db";
@@ -43,4 +43,19 @@ export const lerAnimal = (id: string) => lerDocumento<AnimalDoc>(COLLECTIONS.ani
 export function salvarFichaPet(animalId: string, dados: FichaInput) {
   const ficha: FichaPet = { ...dados, observacoes: dados.observacoes.trim(), atualizadoEm: Date.now() };
   return salvarDocumento(COLLECTIONS.animais, animalId, { ficha }).then(() => ficha);
+}
+
+/** Atualiza os dados principais do animal, mantendo o status e a ficha; a foto só muda se vier uma nova. */
+export function atualizarAnimal(id: string, dados: AnimalInput, fotoUrl?: string) {
+  const alteracoes = {
+    nome: dados.nome.trim().replace(/\s+/g, " "),
+    especie: dados.especie as Especie,
+    porte: dados.porte as Porte,
+    faixaEtaria: dados.faixaEtaria as FaixaEtaria,
+    nivelEnergia: dados.nivelEnergia as NivelEnergia,
+    pelagem: dados.pelagem as Pelagem,
+    descricao: dados.descricao.trim(),
+    ...(fotoUrl ? { fotoUrl } : {}),
+  };
+  return salvarDocumento(COLLECTIONS.animais, id, alteracoes).then(() => alteracoes);
 }
