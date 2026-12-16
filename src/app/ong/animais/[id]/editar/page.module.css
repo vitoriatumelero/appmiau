@@ -39,3 +39,4 @@
 .confirmActions { display: grid; gap: 8px; }
 .links { display: grid; gap: 8px; }
 @media (min-width: 480px) { .confirmActions { grid-template-columns: 1fr 1fr; } }
+.adotado { font-weight: 600; color: var(--color-primary-stronger); }

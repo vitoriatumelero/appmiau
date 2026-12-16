@@ -195,6 +195,7 @@ export default function EditarAnimalPage() {
         <p className={styles.pet}>
           <span aria-hidden="true">{EMOJI_ESPECIE[animal.especie]}</span>
           {animal.nome}
+          {animal.status === "adotado" && <span className={styles.adotado}>· adotado</span>}
         </p>
         <p className={styles.subtitle}>Mantenha as informações sempre atualizadas para os adotantes. 💗</p>
       </header>
