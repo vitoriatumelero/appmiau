@@ -11,7 +11,7 @@ vi.mock("./db", () => ({
   salvarDocumento: (...args: unknown[]) => salvarDocumento(...args),
 }));
 
-import { criarAnimal, gerarIdAnimal, lerAnimal, salvarFichaPet, listarAnimaisDaOng, ordenarAnimais } from "./animais";
+import { atualizarAnimal, criarAnimal, gerarIdAnimal, lerAnimal, salvarFichaPet, listarAnimaisDaOng, ordenarAnimais } from "./animais";
 import type { AnimalDoc } from "@/models";
 
 const animal = (id: string, status: AnimalDoc["status"], criadoEm: number): AnimalDoc => ({
@@ -96,5 +96,31 @@ describe("ficha técnica", () => {
     expect(ficha.observacoes).toBe("FIV positivo, toma suplemento.");
     expect(ficha.atualizadoEm).toBeTypeOf("number");
     expect(salvarDocumento).toHaveBeenLastCalledWith("Animais", "a1", { ficha });
+  });
+});
+
+describe("atualizarAnimal", () => {
+  const dados = {
+    nome: "  Luna  ",
+    especie: "gato" as const,
+    porte: "P" as const,
+    faixaEtaria: "idoso" as const,
+    nivelEnergia: "calmo" as const,
+    pelagem: "media" as const,
+    descricao: "  Tranquila e muito carinhosa.  ",
+  };
+
+  it("salva só os campos editados, sem mexer em status e ficha", async () => {
+    const alterado = await atualizarAnimal("a1", dados);
+    expect(alterado).toMatchObject({ nome: "Luna", descricao: "Tranquila e muito carinhosa.", faixaEtaria: "idoso" });
+    expect(alterado).not.toHaveProperty("status");
+    expect(alterado).not.toHaveProperty("ficha");
+    expect(alterado).not.toHaveProperty("fotoUrl");
+    expect(salvarDocumento).toHaveBeenLastCalledWith("Animais", "a1", alterado);
+  });
+
+  it("troca a foto quando há uma nova", async () => {
+    const alterado = await atualizarAnimal("a1", dados, "https://img/nova.jpg");
+    expect(alterado.fotoUrl).toBe("https://img/nova.jpg");
   });
 });
