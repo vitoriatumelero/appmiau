@@ -11,7 +11,7 @@ vi.mock("./db", () => ({
   salvarDocumento: (...args: unknown[]) => salvarDocumento(...args),
 }));
 
-import { atualizarAnimal, criarAnimal, gerarIdAnimal, lerAnimal, salvarFichaPet, listarAnimaisDaOng, ordenarAnimais } from "./animais";
+import { alterarStatusAnimal, atualizarAnimal, criarAnimal, gerarIdAnimal, lerAnimal, salvarFichaPet, listarAnimaisDaOng, ordenarAnimais } from "./animais";
 import type { AnimalDoc } from "@/models";
 
 const animal = (id: string, status: AnimalDoc["status"], criadoEm: number): AnimalDoc => ({
@@ -122,5 +122,12 @@ describe("atualizarAnimal", () => {
   it("troca a foto quando há uma nova", async () => {
     const alterado = await atualizarAnimal("a1", dados, "https://img/nova.jpg");
     expect(alterado.fotoUrl).toBe("https://img/nova.jpg");
+  });
+});
+
+describe("alterarStatusAnimal", () => {
+  it("grava apenas o novo status", async () => {
+    await expect(alterarStatusAnimal("a1", "adotado")).resolves.toBe("adotado");
+    expect(salvarDocumento).toHaveBeenLastCalledWith("Animais", "a1", { status: "adotado" });
   });
 });

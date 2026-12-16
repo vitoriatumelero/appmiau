@@ -59,3 +59,8 @@ export function atualizarAnimal(id: string, dados: AnimalInput, fotoUrl?: string
   };
   return salvarDocumento(COLLECTIONS.animais, id, alteracoes).then(() => alteracoes);
 }
+
+/** Marca o animal como adotado (sai da vitrine) ou o devolve para a vitrine. */
+export function alterarStatusAnimal(id: string, status: StatusAnimal) {
+  return salvarDocumento(COLLECTIONS.animais, id, { status }).then(() => status);
+}
