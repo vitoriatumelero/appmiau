@@ -4,14 +4,15 @@ import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { AnimalFormFields } from "@/components/pets/AnimalFormFields";
-import { Alert, Button, LinkButton, Skeleton } from "@/components/ui";
+import { Alert, Badge, Button, Card, LinkButton, Skeleton } from "@/components/ui";
 import { ROTAS } from "@/lib/inicio/rotas";
 import { animalParaInput, houveMudanca } from "@/lib/pets/edicao";
 import { validarFotoAnimal } from "@/lib/pets/foto";
-import { EMOJI_ESPECIE } from "@/lib/pets/rotulos";
+import { EMOJI_ESPECIE, ROTULO_STATUS } from "@/lib/pets/rotulos";
+import { proximoStatus, textosDoStatus } from "@/lib/pets/status";
 import { validarAnimal, type AnimalErrors, type AnimalInput } from "@/lib/validation/animal";
 import type { AnimalDoc } from "@/models";
-import { atualizarAnimal, lerAnimal } from "@/services/animais";
+import { alterarStatusAnimal, atualizarAnimal, lerAnimal } from "@/services/animais";
 import { observarSessao } from "@/services/auth";
 import { friendlyMessage } from "@/services/firebase";
 import { enviarFotoAnimal } from "@/services/storage";
@@ -33,6 +34,8 @@ export default function EditarAnimalPage() {
   const [fotoArquivo, setFotoArquivo] = useState<File | null>(null);
   const [erroFoto, setErroFoto] = useState("");
   const [salvando, setSalvando] = useState(false);
+  const [trocandoStatus, setTrocandoStatus] = useState(false);
+  const [aviso, setAviso] = useState("");
   const previaLocal = useRef("");
 
   // Libera a memória da prévia local quando ela é trocada ou a tela fecha.
@@ -109,6 +112,23 @@ export default function EditarAnimalPage() {
     setErroFoto("");
   }
 
+  async function trocarStatus() {
+    if (!animal) return;
+    setErro("");
+    setAviso("");
+    setTrocandoStatus(true);
+    try {
+      const novo = proximoStatus(animal.status);
+      await alterarStatusAnimal(animal.id, novo);
+      setAnimal({ ...animal, status: novo });
+      setAviso(textosDoStatus(novo, animal.nome).sucesso);
+    } catch (err) {
+      setErro(friendlyMessage(err));
+    } finally {
+      setTrocandoStatus(false);
+    }
+  }
+
   async function enviar(e: FormEvent) {
     e.preventDefault();
     if (!animal || !valores) return;
@@ -163,6 +183,8 @@ export default function EditarAnimalPage() {
     );
   }
 
+  const textos = textosDoStatus(animal.status, animal.nome);
+
   return (
     <main className={styles.page}>
       <header className={styles.header}>
@@ -175,6 +197,20 @@ export default function EditarAnimalPage() {
         <p className={styles.subtitle}>Mantenha as informações sempre atualizadas para os adotantes. 💗</p>
       </header>
       <div className={styles.content}>
+        <Card className={styles.status}>
+          <div className={styles.statusHead}>
+            <h2 className={styles.sectionTitle}>Situação</h2>
+            <Badge tone={animal.status === "adotado" ? "success" : "primary"}>{ROTULO_STATUS[animal.status]}</Badge>
+          </div>
+          <p className={styles.statusText}>
+            <strong>{textos.titulo}.</strong> {textos.descricao}
+          </p>
+          {aviso && <Alert tone="success">{aviso}</Alert>}
+          <Button variant="secondary" fullWidth loading={trocandoStatus} onClick={trocarStatus}>
+            {textos.acao}
+          </Button>
+        </Card>
+
         <form onSubmit={enviar} noValidate className={styles.form}>
           <AnimalFormFields
             valores={valores}

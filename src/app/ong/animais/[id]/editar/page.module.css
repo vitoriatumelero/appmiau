@@ -11,7 +11,7 @@
 .title { font-size: 1.5rem; text-wrap: balance; }
 .subtitle { margin: 0; color: var(--color-text-muted); text-wrap: balance; }
 .content { width: 100%; max-width: 520px; }
-.form { display: grid; gap: 20px; }
+.form { margin-top: 20px; display: grid; gap: 20px; }
 .section { display: grid; gap: 16px; }
 .sectionTitle { font-size: 1.1rem; }
 .sectionText { margin: -8px 0 0; color: var(--color-text-muted); font-size: 0.95rem; }
