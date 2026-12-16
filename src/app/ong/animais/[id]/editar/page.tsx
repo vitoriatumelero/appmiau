@@ -36,6 +36,7 @@ export default function EditarAnimalPage() {
   const [salvando, setSalvando] = useState(false);
   const [trocandoStatus, setTrocandoStatus] = useState(false);
   const [aviso, setAviso] = useState("");
+  const [confirmando, setConfirmando] = useState(false);
   const previaLocal = useRef("");
 
   // Libera a memória da prévia local quando ela é trocada ou a tela fecha.
@@ -116,6 +117,7 @@ export default function EditarAnimalPage() {
     if (!animal) return;
     setErro("");
     setAviso("");
+    setConfirmando(false);
     setTrocandoStatus(true);
     try {
       const novo = proximoStatus(animal.status);
@@ -206,9 +208,30 @@ export default function EditarAnimalPage() {
             <strong>{textos.titulo}.</strong> {textos.descricao}
           </p>
           {aviso && <Alert tone="success">{aviso}</Alert>}
-          <Button variant="secondary" fullWidth loading={trocandoStatus} onClick={trocarStatus}>
-            {textos.acao}
-          </Button>
+          {confirmando ? (
+            <div className={styles.confirm} role="group" aria-label="Confirmar mudança de situação">
+              <p className={styles.confirmText}>{textos.confirmacao}</p>
+              <div className={styles.confirmActions}>
+                <Button fullWidth loading={trocandoStatus} onClick={trocarStatus}>
+                  Sim, confirmar
+                </Button>
+                <Button variant="ghost" fullWidth disabled={trocandoStatus} onClick={() => setConfirmando(false)}>
+                  Cancelar
+                </Button>
+              </div>
+            </div>
+          ) : (
+            <Button
+              variant="secondary"
+              fullWidth
+              onClick={() => {
+                setAviso("");
+                setConfirmando(true);
+              }}
+            >
+              {textos.acao}
+            </Button>
+          )}
         </Card>
 
         <form onSubmit={enviar} noValidate className={styles.form}>
