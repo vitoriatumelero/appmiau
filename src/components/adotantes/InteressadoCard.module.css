@@ -1,0 +1,53 @@
+.card {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  background: var(--color-white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+.head { display: flex; align-items: center; gap: 14px; }
+.identity { min-width: 0; display: grid; gap: 2px; }
+.name { font-family: var(--font-title); font-weight: 700; font-size: 1.1rem; overflow-wrap: anywhere; }
+.phone { color: var(--color-text-muted); font-size: 0.95rem; }
+.pets { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.petsLabel { font-size: 0.85rem; color: var(--color-text-muted); }
+.bio { margin: 0; line-height: 1.5; overflow-wrap: anywhere; }
+.noBio { margin: 0; color: var(--color-text-muted); font-style: italic; }
+.actions { display: grid; gap: 10px; }
+.details { border-top: 1px solid var(--color-secondary); padding-top: 12px; }
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--color-primary-stronger);
+  border-radius: var(--radius-sm);
+  list-style: none;
+}
+.summary::-webkit-details-marker { display: none; }
+.summary::after { content: "＋"; font-size: 1.1rem; }
+.details[open] .summary::after { content: "－"; }
+.summary:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.answers { margin: 8px 0 0; display: grid; gap: 8px; }
+.answer {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-soft);
+}
+.answerAlert { background: var(--color-error-soft); }
+.question { font-size: 0.85rem; color: var(--color-text-muted); }
+.reply { margin: 0; font-weight: 700; }
+.reason { margin: 12px 0 0; display: grid; gap: 4px; }
+.reasonTitle { font-size: 0.85rem; color: var(--color-text-muted); }
+.reasonText { margin: 0; line-height: 1.5; overflow-wrap: anywhere; }
+.noForm { margin: 8px 0 0; color: var(--color-text-muted); }
+@media (min-width: 640px) {
+  .actions { display: flex; }
+}
