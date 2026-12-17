@@ -1,5 +1,6 @@
 export { ActionTile } from "./ActionTile";
 export { Alert } from "./Alert";
+export { Avatar } from "./Avatar";
 export { Badge } from "./Badge";
 export { Button, LinkButton } from "./Button";
 export { Card } from "./Card";
