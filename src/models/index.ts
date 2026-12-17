@@ -62,3 +62,40 @@ export interface AnimalDoc {
   ficha?: FichaPet;
   criadoEm?: number;
 }
+
+/** Respostas do Formulário 2 (estilo de vida e adoção responsável). */
+export interface RespostasResponsabilidade {
+  moraDeAluguel: boolean;
+  /** Só faz sentido quando mora de aluguel. */
+  proprietarioPermite?: boolean;
+  levariaNaMudanca: boolean;
+  temCondicoesFinanceiras: boolean;
+  casaSegura: boolean;
+  apartamentoTelado: boolean;
+  temPaciencia: boolean;
+  criancasOuIdosos: boolean;
+  /** Resposta aberta sobre motivos que levariam à devolução. */
+  motivoDevolucao: string;
+}
+
+/** Perfil do adotante (coleção Adotantes, um documento por usuário). */
+export interface AdotanteDoc {
+  uid: string;
+  nome: string;
+  /** Somente dígitos, com DDI (ex.: 5511987654321). */
+  whatsapp: string;
+  bio: string;
+  fotoUrl?: string;
+  responsabilidade?: RespostasResponsabilidade;
+  atualizadoEm?: number;
+}
+
+/** Interesse de um adotante em um animal ("Me Interessei"), visível para a ONG dona do animal. */
+export interface InteresseDoc {
+  id: string;
+  ongUid: string;
+  animalId: string;
+  animalNome: string;
+  adotanteUid: string;
+  criadoEm: number;
+}
