@@ -48,11 +48,17 @@ export function Button({
 
 interface LinkButtonProps extends CommonProps {
   href: string;
+  /** Abre em outra aba (usado para o WhatsApp e outros sites). */
+  external?: boolean;
 }
 
-export function LinkButton({ href, variant = "primary", fullWidth, children }: LinkButtonProps) {
+export function LinkButton({ href, variant = "primary", fullWidth, external, children }: LinkButtonProps) {
   return (
-    <Link href={href} className={classes(variant, fullWidth)}>
+    <Link
+      href={href}
+      className={classes(variant, fullWidth)}
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+    >
       {children}
     </Link>
   );
