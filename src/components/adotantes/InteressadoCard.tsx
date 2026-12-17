@@ -1,6 +1,7 @@
 import { contarAtencoes, motivoDevolucao, resumirResponsabilidade } from "@/lib/adotantes/responsabilidade";
 import type { Interessado } from "@/lib/adotantes/interessados";
 import { linkWhatsapp, mensagemParaAdotante } from "@/lib/adotantes/whatsapp";
+import { dataCurta } from "@/lib/adotantes/textos";
 import { formatarTelefone } from "@/lib/ong/contato";
 import { Avatar } from "../ui/Avatar";
 import { Badge } from "../ui/Badge";
@@ -19,6 +20,7 @@ export function InteressadoCard({ interessado }: InteressadoCardProps) {
   const atencoes = contarAtencoes(itens);
   const motivo = respostas ? motivoDevolucao(respostas) : null;
   const bio = adotante.bio.trim();
+  const data = dataCurta(interessado.ultimoInteresse);
   const whatsapp = linkWhatsapp(
     adotante.whatsapp,
     mensagemParaAdotante(
@@ -34,6 +36,7 @@ export function InteressadoCard({ interessado }: InteressadoCardProps) {
         <div className={styles.identity}>
           <h3 className={styles.name}>{adotante.nome}</h3>
           <span className={styles.phone}>{formatarTelefone(adotante.whatsapp)}</span>
+          {data && <span className={styles.date}>Interesse em {data}</span>}
         </div>
       </div>
 
