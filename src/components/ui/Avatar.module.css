@@ -1,0 +1,17 @@
+.avatar {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-stronger);
+  font-family: var(--font-title);
+  font-weight: 700;
+  user-select: none;
+}
+.image { object-fit: cover; }
+.sm { width: 40px; height: 40px; font-size: 0.95rem; }
+.md { width: 64px; height: 64px; font-size: 1.4rem; }
+.lg { width: 96px; height: 96px; font-size: 2rem; }
