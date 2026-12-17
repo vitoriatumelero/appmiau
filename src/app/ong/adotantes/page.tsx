@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { InteressadoCard } from "@/components/adotantes/InteressadoCard";
 import { Alert, EmptyState, LinkButton, Skeleton } from "@/components/ui";
 import { ROTAS } from "@/lib/inicio/rotas";
+import { textoContagem } from "@/lib/adotantes/textos";
 import type { Interessado } from "@/lib/adotantes/interessados";
 import { listarInteressados } from "@/services/adotantes";
 import { observarSessao } from "@/services/auth";
@@ -89,7 +90,7 @@ export default function AdotantesPage() {
         {interessados.length > 0 && (
           <>
             <p className={styles.count} role="status">
-              {interessados.length === 1 ? "1 pessoa interessada" : `${interessados.length} pessoas interessadas`}
+              {textoContagem(interessados.length)}
             </p>
             <ul className={styles.list}>
               {interessados.map((interessado) => (
