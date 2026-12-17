@@ -1,6 +1,6 @@
 Componentes de UI reutilizáveis. Toda tela nova deve usar estes componentes e as variáveis de `src/app/globals.css`, sem estilos inline.
 
-- `ui/Button` (`Button`, `LinkButton`): variantes `primary`, `secondary`, `ghost`; `loading`, `fullWidth`.
+- `ui/Button` (`Button`, `LinkButton`): variantes `primary`, `secondary`, `ghost`; `loading`, `fullWidth`; o `LinkButton` aceita `external` para abrir em outra aba.
 - `ui/TextField`: rótulo, `hint` e `error` com acessibilidade (`aria-invalid`, `aria-describedby`).
 - `ui/Card`: cartão branco arredondado com sombra.
 - `ui/Alert`: mensagens de erro (`tone="error"`) e sucesso (`tone="success"`).
@@ -17,4 +17,5 @@ Componentes de UI reutilizáveis. Toda tela nova deve usar estes componentes e a
 - `ui/OptionGroup`: escolha de uma opção entre poucas (`legend`, `options` com `value`, `label` e `icon`, `value`, `onChange`); usa botões de rádio reais, com `hint` e `error` acessíveis.
 - `ui/Checkbox`: caixa de seleção em cartão clicável (`label`, `description` opcional, `invalid`); usa `input` de verdade, com foco visível e estado marcado em rosa.
 - `pets/AnimalFormFields`: seções do formulário do animal (foto, nome, espécie, porte, faixa etária, energia, pelagem e descrição). Recebe `valores`, `erros` e `onChange`, além dos dados da foto; usado no cadastro e na edição.
+- `adotantes/InteressadoCard`: cartão de triagem da ONG (avatar, telefone, pets de interesse, bio e respostas de responsabilidade em seção expansível, com botão do WhatsApp); recebe um `Interessado`.
 - `ui/Avatar`: foto redonda de uma pessoa (`nome`, `fotoUrl`, `size` `sm`, `md` ou `lg`); sem foto, mostra as iniciais e a imagem leva o nome como texto alternativo.
