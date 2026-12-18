@@ -5,3 +5,4 @@ Serviços de banco (Firestore/Storage) e autenticação (Firebase Auth).
 - `adotantes.ts`: lê o perfil do adotante e lista quem se interessou pelos animais da ONG (interesses agrupados por pessoa).
 - `auth.ts`: registrar, entrar, sair, recuperar senha e observar sessão.
 - `db.ts`: helpers de leitura/escrita no Firestore.
+- `testes/dbMemoria.ts`: banco falso em memória usado só nos testes de fluxo (`fluxoOng*.test.ts`), para testar cadastro, edição e triagem sem rede nem Firebase.
