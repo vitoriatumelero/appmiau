@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ActionTile, Alert, Button, EmptyState, LinkButton, PetCard, Skeleton } from "@/components/ui";
 import { ROTAS } from "@/lib/inicio/rotas";
-import { resumirAnimais } from "@/lib/pets/resumoPainel";
+import { resumirAnimais, textoQuantidadeAnimais } from "@/lib/pets/resumoPainel";
 import type { AnimalDoc, OngDoc } from "@/models";
 import { listarAnimaisDaOng } from "@/services/animais";
 import { observarSessao, sair } from "@/services/auth";
@@ -138,6 +138,7 @@ export default function PainelOngPage() {
             <h2 id="titulo-animais" className={styles.sectionTitle}>
               Seus animais
             </h2>
+            {animais.length > 0 && <span className={styles.sectionCount}>{textoQuantidadeAnimais(animais.length)}</span>}
           </div>
           {animais.length === 0 && erro ? null : animais.length === 0 ? (
             <EmptyState
