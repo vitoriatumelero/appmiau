@@ -110,7 +110,14 @@ export default function PainelOngPage() {
       </header>
 
       <div className={styles.content}>
-        {erro && <Alert>{erro}</Alert>}
+        {erro && (
+          <div className={styles.retry}>
+            <Alert>{erro}</Alert>
+            <Button variant="secondary" onClick={() => window.location.reload()}>
+              Tentar novamente
+            </Button>
+          </div>
+        )}
 
         <dl className={styles.stats} aria-label="Resumo dos animais">
           <div className={styles.stat}>
