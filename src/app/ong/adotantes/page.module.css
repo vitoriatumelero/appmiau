@@ -11,9 +11,9 @@
 .title { font-size: 1.5rem; text-wrap: balance; }
 .subtitle { margin: 0; color: var(--color-text-muted); text-wrap: balance; }
 .content { width: 100%; max-width: 640px; display: grid; gap: 20px; }
-.count { margin: 0; font-weight: 700; color: var(--color-primary-stronger); }
+.count { margin: 0; font-size: 1.05rem; font-weight: 700; color: var(--color-primary-stronger); }
 .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
-.footer { display: grid; }
+.footer { display: grid; padding-top: 4px; }
 .srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (min-width: 768px) {
   .page { padding-top: 48px; }
