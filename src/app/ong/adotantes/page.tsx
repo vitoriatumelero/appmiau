@@ -92,6 +92,7 @@ export default function AdotantesPage() {
             <p className={styles.count} role="status">
               {textoContagem(interessados.length)}
             </p>
+            <h2 className={styles.srOnly}>Lista de interessados</h2>
             <ul className={styles.list}>
               {interessados.map((interessado) => (
                 <li key={interessado.adotante.uid}>
