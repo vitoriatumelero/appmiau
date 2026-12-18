@@ -139,7 +139,7 @@ export default function PainelOngPage() {
               Seus animais
             </h2>
           </div>
-          {animais.length === 0 ? (
+          {animais.length === 0 && erro ? null : animais.length === 0 ? (
             <EmptyState
               icon="🐱"
               title="Nenhum animal por aqui ainda"
