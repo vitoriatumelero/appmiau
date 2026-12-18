@@ -12,6 +12,15 @@ describe("linkWhatsapp", () => {
     expect(linkWhatsapp("5511987654321")).toBe("https://wa.me/5511987654321");
   });
 
+  it("acrescenta o 55 quando o número vem só com DDD e telefone", () => {
+    expect(linkWhatsapp("(11) 98765-4321")).toBe("https://wa.me/5511987654321");
+    expect(linkWhatsapp("(11) 3456-7890")).toBe("https://wa.me/551134567890");
+  });
+
+  it("não repete o 55 quando o número já tem o DDI", () => {
+    expect(linkWhatsapp("55 11 98765-4321")).toBe("https://wa.me/5511987654321");
+  });
+
   it("devolve null para número incompleto", () => {
     expect(linkWhatsapp("1234")).toBeNull();
   });
