@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { InteressadoCard } from "@/components/adotantes/InteressadoCard";
-import { Alert, EmptyState, LinkButton, Skeleton } from "@/components/ui";
+import { Alert, Button, EmptyState, LinkButton, Skeleton } from "@/components/ui";
 import { ROTAS } from "@/lib/inicio/rotas";
 import { textoContagem } from "@/lib/adotantes/textos";
 import type { Interessado } from "@/lib/adotantes/interessados";
@@ -76,7 +76,14 @@ export default function AdotantesPage() {
       </header>
 
       <div className={styles.content}>
-        {erro && <Alert>{erro}</Alert>}
+        {erro && (
+          <div className={styles.retry}>
+            <Alert>{erro}</Alert>
+            <Button variant="secondary" onClick={() => window.location.reload()}>
+              Tentar novamente
+            </Button>
+          </div>
+        )}
 
         {!erro && interessados.length === 0 && (
           <EmptyState
