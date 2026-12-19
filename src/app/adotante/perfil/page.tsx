@@ -110,7 +110,11 @@ export default function PerfilAdotantePage() {
     setSalvo(false);
     const novosErros = validarPerfilAdotante(valores);
     setErros(novosErros);
-    if (Object.keys(novosErros).length > 0) return;
+    if (Object.keys(novosErros).length > 0) {
+      // Leva o foco ao primeiro campo com problema para quem usa teclado ou leitor de tela.
+      requestAnimationFrame(() => document.querySelector<HTMLElement>("[aria-invalid='true']")?.focus());
+      return;
+    }
     setEnviando(true);
     try {
       const urlFinal = fotoArquivo ? await enviarFotoAdotante(uid, fotoArquivo) : fotoUrl;
