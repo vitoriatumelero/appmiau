@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dataCurta, textoContagem } from "./textos";
+import { dataCurta, textoContadorLetras, textoContagem } from "./textos";
 
 describe("textoContagem", () => {
   it("usa o singular para uma pessoa", () => {
@@ -18,5 +18,11 @@ describe("dataCurta", () => {
 
   it("devolve null para data inválida", () => {
     expect(dataCurta(Number.NaN)).toBeNull();
+  });
+});
+
+describe("textoContadorLetras", () => {
+  it("mostra quantas letras foram usadas", () => {
+    expect(textoContadorLetras(120, 500)).toBe("120 de 500 letras");
   });
 });
