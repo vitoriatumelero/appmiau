@@ -1,6 +1,8 @@
 import type { AdotanteDoc, InteresseDoc } from "@/models";
 import { agruparInteressados, uidsDosInteressados, type Interessado } from "@/lib/adotantes/interessados";
-import { COLLECTIONS, lerDocumento, listarPorCampo } from "./db";
+import { normalizarWhatsapp } from "@/lib/ong/contato";
+import type { PerfilAdotanteInput } from "@/lib/validation/perfilAdotante";
+import { COLLECTIONS, lerDocumento, listarPorCampo, salvarDocumento } from "./db";
 
 export const lerAdotante = (uid: string) => lerDocumento<AdotanteDoc>(COLLECTIONS.adotantes, uid);
 
@@ -15,4 +17,17 @@ export async function listarInteressados(ongUid: string): Promise<Interessado[]>
     interesses,
     perfis.filter((p): p is AdotanteDoc => p !== null),
   );
+}
+
+/** Limpa os campos do formulário e salva o perfil do adotante, sem apagar as respostas já guardadas. */
+export function salvarPerfilAdotante(uid: string, dados: PerfilAdotanteInput, fotoUrl?: string) {
+  const perfil = {
+    uid,
+    nome: dados.nome.trim().replace(/\s+/g, " "),
+    whatsapp: normalizarWhatsapp(dados.whatsapp),
+    bio: dados.bio.trim(),
+    atualizadoEm: Date.now(),
+    ...(fotoUrl ? { fotoUrl } : {}),
+  };
+  return salvarDocumento(COLLECTIONS.adotantes, uid, perfil).then(() => perfil as AdotanteDoc);
 }
