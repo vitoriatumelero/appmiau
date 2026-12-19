@@ -190,6 +190,14 @@ export default function PerfilAdotantePage() {
               {...campo("bio")}
             />
           </Card>
+          <Card className={styles.note}>
+            <span className={styles.noteIcon} aria-hidden="true">
+              🔒
+            </span>
+            <p className={styles.noteText}>
+              Só as ONGs dos animais em que você se interessar veem a sua foto, o seu WhatsApp e a sua apresentação.
+            </p>
+          </Card>
           {erro && <Alert>{erro}</Alert>}
           {salvo && <Alert tone="success">Perfil salvo com sucesso! As ONGs já podem conhecer você. 🐾</Alert>}
           <div className={styles.actions}>
