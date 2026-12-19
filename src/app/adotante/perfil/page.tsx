@@ -149,6 +149,18 @@ export default function PerfilAdotantePage() {
             />
             <TextField label="Nome completo" autoComplete="name" placeholder="Ex.: Maria Souza" maxLength={80} {...campo("nome")} />
           </Card>
+          <Card className={styles.section}>
+            <h2 className={styles.sectionTitle}>Contato</h2>
+            <p className={styles.sectionText}>As ONGs falam com você por este WhatsApp.</p>
+            <TextField
+              label="WhatsApp"
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              placeholder="(11) 98765-4321"
+              {...campo("whatsapp")}
+            />
+          </Card>
           {erro && <Alert>{erro}</Alert>}
           <Button type="submit" fullWidth loading={enviando}>
             {enviando ? "Salvando..." : "Salvar perfil"}
