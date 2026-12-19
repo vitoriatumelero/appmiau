@@ -1,0 +1,160 @@
+"use client";
+
+import Image from "next/image";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import { Alert, Button, Card, ImageUpload, TextField } from "@/components/ui";
+import { validarArquivoFoto } from "@/lib/adotantes/foto";
+import { ROTAS } from "@/lib/inicio/rotas";
+import { formatarTelefone } from "@/lib/ong/contato";
+import { validarPerfilAdotante, type PerfilAdotanteErrors, type PerfilAdotanteInput } from "@/lib/validation/perfilAdotante";
+import { lerAdotante, salvarPerfilAdotante } from "@/services/adotantes";
+import { observarSessao } from "@/services/auth";
+import { friendlyMessage } from "@/services/firebase";
+import { enviarFotoAdotante } from "@/services/storage";
+import styles from "./page.module.css";
+
+const VAZIO: PerfilAdotanteInput = { nome: "", whatsapp: "", bio: "" };
+
+export default function PerfilAdotantePage() {
+  const router = useRouter();
+  const [carregando, setCarregando] = useState(true);
+  const [uid, setUid] = useState("");
+  const [erro, setErro] = useState("");
+  const [valores, setValores] = useState<PerfilAdotanteInput>(VAZIO);
+  const [erros, setErros] = useState<PerfilAdotanteErrors>({});
+  const [fotoUrl, setFotoUrl] = useState("");
+  const [fotoArquivo, setFotoArquivo] = useState<File | null>(null);
+  const [erroFoto, setErroFoto] = useState("");
+  const [enviando, setEnviando] = useState(false);
+  const previaLocal = useRef("");
+
+  // Libera a memória da prévia local quando ela é trocada ou a tela fecha.
+  useEffect(() => {
+    return () => {
+      if (previaLocal.current) URL.revokeObjectURL(previaLocal.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    let cancelado = false;
+    let cancelar = () => {};
+    try {
+      cancelar = observarSessao((user) => {
+        if (cancelado) return;
+        if (!user) {
+          router.replace(ROTAS.login);
+          return;
+        }
+        setUid(user.uid);
+        lerAdotante(user.uid)
+          .then((perfil) => {
+            if (cancelado || !perfil) return;
+            setValores({ nome: perfil.nome, whatsapp: formatarTelefone(perfil.whatsapp), bio: perfil.bio });
+            setFotoUrl(perfil.fotoUrl ?? "");
+          })
+          .catch((err) => {
+            if (!cancelado) setErro(friendlyMessage(err));
+          })
+          .finally(() => {
+            if (!cancelado) setCarregando(false);
+          });
+      });
+    } catch (err) {
+      queueMicrotask(() => {
+        if (cancelado) return;
+        setErro(friendlyMessage(err));
+        setCarregando(false);
+      });
+    }
+    return () => {
+      cancelado = true;
+      cancelar();
+    };
+  }, [router]);
+
+  const campo = (k: keyof PerfilAdotanteInput) => ({
+    value: valores[k],
+    error: erros[k],
+    onChange: (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+      const valor = k === "whatsapp" ? formatarTelefone(e.target.value) : e.target.value;
+      setValores((v) => ({ ...v, [k]: valor }));
+      if (erros[k]) setErros((atual) => ({ ...atual, [k]: undefined }));
+    },
+  });
+
+  function escolherFoto(arquivo: File) {
+    const problema = validarArquivoFoto(arquivo);
+    setErroFoto(problema ?? "");
+    if (problema) return;
+    if (previaLocal.current) URL.revokeObjectURL(previaLocal.current);
+    previaLocal.current = URL.createObjectURL(arquivo);
+    setFotoArquivo(arquivo);
+    setFotoUrl(previaLocal.current);
+  }
+
+  function removerFoto() {
+    setFotoArquivo(null);
+    setFotoUrl("");
+    setErroFoto("");
+  }
+
+  async function enviar(e: FormEvent) {
+    e.preventDefault();
+    setErro("");
+    const novosErros = validarPerfilAdotante(valores);
+    setErros(novosErros);
+    if (Object.keys(novosErros).length > 0) return;
+    setEnviando(true);
+    try {
+      const urlFinal = fotoArquivo ? await enviarFotoAdotante(uid, fotoArquivo) : fotoUrl;
+      const perfil = await salvarPerfilAdotante(uid, valores, urlFinal);
+      setFotoUrl(perfil.fotoUrl ?? "");
+      setFotoArquivo(null);
+    } catch (err) {
+      setErro(friendlyMessage(err));
+    } finally {
+      setEnviando(false);
+    }
+  }
+
+  if (carregando) {
+    return (
+      <main className={styles.page}>
+        <p role="status">Carregando o seu perfil...</p>
+      </main>
+    );
+  }
+
+  return (
+    <main className={styles.page}>
+      <header className={styles.header}>
+        <Image src="/assets/img/logomiau.png" alt="MiAu" width={80} height={78} priority className={styles.logo} />
+        <p className={styles.eyebrow}>Quero adotar</p>
+        <h1 className={styles.title}>Seu perfil de adotante</h1>
+        <p className={styles.subtitle}>É assim que as ONGs vão conhecer você antes de entregar um bichinho.</p>
+      </header>
+      <div className={styles.content}>
+        <form onSubmit={enviar} noValidate className={styles.form}>
+          <Card className={styles.section}>
+            <h2 className={styles.sectionTitle}>Quem é você</h2>
+            <ImageUpload
+              label="Sua foto"
+              previewUrl={fotoUrl}
+              placeholder="🙂"
+              hint="PNG, JPG ou WebP com até 3 MB."
+              error={erroFoto}
+              onSelect={escolherFoto}
+              onRemove={removerFoto}
+            />
+            <TextField label="Nome completo" autoComplete="name" placeholder="Ex.: Maria Souza" maxLength={80} {...campo("nome")} />
+          </Card>
+          {erro && <Alert>{erro}</Alert>}
+          <Button type="submit" fullWidth loading={enviando}>
+            {enviando ? "Salvando..." : "Salvar perfil"}
+          </Button>
+        </form>
+      </div>
+    </main>
+  );
+}
