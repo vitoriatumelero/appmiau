@@ -28,6 +28,7 @@ export default function PerfilAdotantePage() {
   const [fotoArquivo, setFotoArquivo] = useState<File | null>(null);
   const [erroFoto, setErroFoto] = useState("");
   const [enviando, setEnviando] = useState(false);
+  const [salvo, setSalvo] = useState(false);
   const previaLocal = useRef("");
 
   // Libera a memória da prévia local quando ela é trocada ou a tela fecha.
@@ -80,6 +81,7 @@ export default function PerfilAdotantePage() {
     onChange: (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
       const valor = k === "whatsapp" ? formatarTelefone(e.target.value) : e.target.value;
       setValores((v) => ({ ...v, [k]: valor }));
+      setSalvo(false);
       if (erros[k]) setErros((atual) => ({ ...atual, [k]: undefined }));
     },
   });
@@ -92,17 +94,20 @@ export default function PerfilAdotantePage() {
     previaLocal.current = URL.createObjectURL(arquivo);
     setFotoArquivo(arquivo);
     setFotoUrl(previaLocal.current);
+    setSalvo(false);
   }
 
   function removerFoto() {
     setFotoArquivo(null);
     setFotoUrl("");
     setErroFoto("");
+    setSalvo(false);
   }
 
   async function enviar(e: FormEvent) {
     e.preventDefault();
     setErro("");
+    setSalvo(false);
     const novosErros = validarPerfilAdotante(valores);
     setErros(novosErros);
     if (Object.keys(novosErros).length > 0) return;
@@ -112,6 +117,7 @@ export default function PerfilAdotantePage() {
       const perfil = await salvarPerfilAdotante(uid, valores, urlFinal);
       setFotoUrl(perfil.fotoUrl ?? "");
       setFotoArquivo(null);
+      setSalvo(true);
     } catch (err) {
       setErro(friendlyMessage(err));
     } finally {
@@ -181,9 +187,15 @@ export default function PerfilAdotantePage() {
             />
           </Card>
           {erro && <Alert>{erro}</Alert>}
-          <Button type="submit" fullWidth loading={enviando}>
-            {enviando ? "Salvando..." : "Salvar perfil"}
-          </Button>
+          {salvo && <Alert tone="success">Perfil salvo com sucesso! As ONGs já podem conhecer você. 🐾</Alert>}
+          <div className={styles.actions}>
+            <Button type="submit" fullWidth loading={enviando}>
+              {enviando ? "Salvando..." : "Salvar perfil"}
+            </Button>
+            <LinkButton href={ROTAS.inicio} variant="ghost" fullWidth>
+              Voltar para o início
+            </LinkButton>
+          </div>
         </form>
       </div>
     </main>
