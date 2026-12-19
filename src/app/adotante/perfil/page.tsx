@@ -3,11 +3,12 @@
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
-import { Alert, Button, Card, ImageUpload, TextField } from "@/components/ui";
+import { Alert, Button, Card, ImageUpload, TextArea, TextField } from "@/components/ui";
 import { validarArquivoFoto } from "@/lib/adotantes/foto";
+import { textoContadorLetras } from "@/lib/adotantes/textos";
 import { ROTAS } from "@/lib/inicio/rotas";
 import { formatarTelefone } from "@/lib/ong/contato";
-import { validarPerfilAdotante, type PerfilAdotanteErrors, type PerfilAdotanteInput } from "@/lib/validation/perfilAdotante";
+import { BIO_MAXIMA, validarPerfilAdotante, type PerfilAdotanteErrors, type PerfilAdotanteInput } from "@/lib/validation/perfilAdotante";
 import { lerAdotante, salvarPerfilAdotante } from "@/services/adotantes";
 import { observarSessao } from "@/services/auth";
 import { friendlyMessage } from "@/services/firebase";
@@ -159,6 +160,17 @@ export default function PerfilAdotantePage() {
               autoComplete="tel"
               placeholder="(11) 98765-4321"
               {...campo("whatsapp")}
+            />
+          </Card>
+          <Card className={styles.section}>
+            <h2 className={styles.sectionTitle}>Sobre você</h2>
+            <p className={styles.sectionText}>As ONGs leem este texto para avaliar o seu pedido de adoção.</p>
+            <TextArea
+              label="Apresentação"
+              placeholder="Conte como é a sua casa, quem mora com você, a sua rotina e por que quer adotar."
+              hint={textoContadorLetras(valores.bio.length, BIO_MAXIMA)}
+              maxLength={BIO_MAXIMA}
+              {...campo("bio")}
             />
           </Card>
           {erro && <Alert>{erro}</Alert>}
