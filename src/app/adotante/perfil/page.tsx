@@ -122,6 +122,8 @@ export default function PerfilAdotantePage() {
       setFotoUrl(perfil.fotoUrl ?? "");
       setFotoArquivo(null);
       setSalvo(true);
+      // Mostra o aviso de sucesso mesmo em telas pequenas, onde ele fica abaixo da dobra.
+      requestAnimationFrame(() => document.querySelector<HTMLElement>("[role='status']")?.scrollIntoView({ block: "center" }));
     } catch (err) {
       setErro(friendlyMessage(err));
     } finally {
