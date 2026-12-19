@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
-import { Alert, Button, Card, ImageUpload, TextArea, TextField } from "@/components/ui";
+import { Alert, Button, Card, ImageUpload, LinkButton, Skeleton, TextArea, TextField } from "@/components/ui";
 import { validarArquivoFoto } from "@/lib/adotantes/foto";
 import { textoContadorLetras } from "@/lib/adotantes/textos";
 import { ROTAS } from "@/lib/inicio/rotas";
@@ -121,8 +121,15 @@ export default function PerfilAdotantePage() {
 
   if (carregando) {
     return (
-      <main className={styles.page}>
-        <p role="status">Carregando o seu perfil...</p>
+      <main className={styles.page} aria-busy="true">
+        <p className={styles.srOnly} role="status">
+          Carregando o seu perfil...
+        </p>
+        <div className={styles.content}>
+          <Skeleton size="title" />
+          <Skeleton size="image" />
+          <Skeleton size="image" />
+        </div>
       </main>
     );
   }
