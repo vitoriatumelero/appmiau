@@ -8,3 +8,6 @@ export function dataCurta(momento: number): string | null {
   if (!Number.isFinite(momento) || Number.isNaN(data.getTime())) return null;
   return new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "short", timeZone: "America/Sao_Paulo" }).format(data);
 }
+
+/** "120 de 500 letras", usado no contador do campo de apresentação. */
+export const textoContadorLetras = (usadas: number, maximo: number) => `${usadas} de ${maximo} letras`;
