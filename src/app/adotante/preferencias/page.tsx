@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import { Alert, Button, Card, Checkbox, CheckboxGroup, LinkButton, OptionGroup, Skeleton, TextArea } from "@/components/ui";
 import { textoContadorLetras } from "@/lib/adotantes/textos";
-import { DETALHE_PORTE_MAXIMO } from "@/lib/validation/preferenciasPet";
+import { DETALHE_PORTE_MAXIMO, validarPreferenciasPet, type PreferenciasPetErrors } from "@/lib/validation/preferenciasPet";
 import { textoResumoCriterios } from "@/lib/preferencias/resumo";
 import { ROTAS } from "@/lib/inicio/rotas";
 import { criarPreferenciasIniciais, OPCOES_FASE_DE_VIDA, OPCOES_PORTE } from "@/lib/preferencias/opcoes";
@@ -30,6 +30,7 @@ export default function PreferenciasPetPage() {
   const [uid, setUid] = useState("");
   const [erro, setErro] = useState("");
   const [valores, setValores] = useState<PreferenciasPet>(criarPreferenciasIniciais);
+  const [erros, setErros] = useState<PreferenciasPetErrors>({});
   const [enviando, setEnviando] = useState(false);
   const [salvo, setSalvo] = useState(false);
 
@@ -76,6 +77,7 @@ export default function PreferenciasPetPage() {
   const alterar = <K extends keyof PreferenciasPet>(campo: K, valor: PreferenciasPet[K]) => {
     setValores((v) => ({ ...v, [campo]: valor }));
     setSalvo(false);
+    setErros((atual) => ({ ...atual, [campo]: undefined }));
   };
 
   const marcavel = (campo: Marcavel) => ({
@@ -87,10 +89,19 @@ export default function PreferenciasPetPage() {
     e.preventDefault();
     setErro("");
     setSalvo(false);
+    const novosErros = validarPreferenciasPet(valores);
+    setErros(novosErros);
+    if (Object.keys(novosErros).length > 0) {
+      // Leva o foco ao primeiro campo com problema para quem usa teclado ou leitor de tela.
+      requestAnimationFrame(() => document.querySelector<HTMLElement>("[aria-invalid='true']")?.focus());
+      return;
+    }
     setEnviando(true);
     try {
       setValores(await salvarPreferenciasPet(uid, valores));
       setSalvo(true);
+      // Mostra o aviso de sucesso mesmo em telas pequenas, onde ele fica abaixo da dobra.
+      requestAnimationFrame(() => document.querySelector<HTMLElement>("[role='status']")?.scrollIntoView({ block: "center" }));
     } catch (err) {
       setErro(friendlyMessage(err));
     } finally {
@@ -151,6 +162,7 @@ export default function PreferenciasPetPage() {
               legend="Quais portes combinam com a sua casa?"
               options={OPCOES_PORTE}
               value={valores.portes}
+              error={erros.portes}
               onChange={(portes) => alterar("portes", portes)}
             />
             <TextArea
@@ -159,6 +171,7 @@ export default function PreferenciasPetPage() {
               hint={textoContadorLetras(valores.portesDetalhe.length, DETALHE_PORTE_MAXIMO)}
               maxLength={DETALHE_PORTE_MAXIMO}
               value={valores.portesDetalhe}
+              error={erros.portesDetalhe}
               onChange={(e) => alterar("portesDetalhe", e.target.value)}
             />
           </Card>
@@ -169,6 +182,7 @@ export default function PreferenciasPetPage() {
               legend="Qual fase combina com a sua rotina?"
               options={OPCOES_FASE_DE_VIDA}
               value={valores.faseDeVida}
+              error={erros.faseDeVida}
               onChange={(fase) => alterar("faseDeVida", fase)}
             />
             <Checkbox
