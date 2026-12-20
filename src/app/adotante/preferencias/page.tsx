@@ -1,0 +1,144 @@
+"use client";
+
+import Image from "next/image";
+import { useRouter } from "next/navigation";
+import { useEffect, useState, type FormEvent } from "react";
+import { Alert, Button, Card, Checkbox, LinkButton, Skeleton } from "@/components/ui";
+import { ROTAS } from "@/lib/inicio/rotas";
+import { criarPreferenciasIniciais } from "@/lib/preferencias/opcoes";
+import type { PreferenciasPet } from "@/models";
+import { lerAdotante, salvarPreferenciasPet } from "@/services/adotantes";
+import { observarSessao } from "@/services/auth";
+import { friendlyMessage } from "@/services/firebase";
+import styles from "./page.module.css";
+
+type Marcavel =
+  | "precisaCastradoVacinado"
+  | "semDoenca"
+  | "semAlergia"
+  | "precisaAtivo"
+  | "semPeludo"
+  | "aceitaEspeciais"
+  | "apenasPreferencia";
+
+export default function PreferenciasPetPage() {
+  const router = useRouter();
+  const [carregando, setCarregando] = useState(true);
+  const [uid, setUid] = useState("");
+  const [erro, setErro] = useState("");
+  const [valores, setValores] = useState<PreferenciasPet>(criarPreferenciasIniciais);
+  const [enviando, setEnviando] = useState(false);
+  const [salvo, setSalvo] = useState(false);
+
+  useEffect(() => {
+    let cancelado = false;
+    let cancelar = () => {};
+    try {
+      cancelar = observarSessao((user) => {
+        if (cancelado) return;
+        if (!user) {
+          router.replace(ROTAS.login);
+          return;
+        }
+        setUid(user.uid);
+        lerAdotante(user.uid)
+          .then((perfil) => {
+            if (cancelado) return;
+            if (!perfil) {
+              router.replace(ROTAS.adotante.perfil);
+              return;
+            }
+            if (perfil.preferencias) setValores(perfil.preferencias);
+          })
+          .catch((err) => {
+            if (!cancelado) setErro(friendlyMessage(err));
+          })
+          .finally(() => {
+            if (!cancelado) setCarregando(false);
+          });
+      });
+    } catch (err) {
+      queueMicrotask(() => {
+        if (cancelado) return;
+        setErro(friendlyMessage(err));
+        setCarregando(false);
+      });
+    }
+    return () => {
+      cancelado = true;
+      cancelar();
+    };
+  }, [router]);
+
+  const alterar = <K extends keyof PreferenciasPet>(campo: K, valor: PreferenciasPet[K]) => {
+    setValores((v) => ({ ...v, [campo]: valor }));
+    setSalvo(false);
+  };
+
+  const marcavel = (campo: Marcavel) => ({
+    checked: valores[campo],
+    onChange: () => alterar(campo, !valores[campo]),
+  });
+
+  async function enviar(e: FormEvent) {
+    e.preventDefault();
+    setErro("");
+    setSalvo(false);
+    setEnviando(true);
+    try {
+      setValores(await salvarPreferenciasPet(uid, valores));
+      setSalvo(true);
+    } catch (err) {
+      setErro(friendlyMessage(err));
+    } finally {
+      setEnviando(false);
+    }
+  }
+
+  if (carregando) {
+    return (
+      <main className={styles.page} aria-busy="true">
+        <p className={styles.srOnly} role="status">
+          Carregando as suas preferências...
+        </p>
+        <div className={styles.content}>
+          <Skeleton size="title" />
+          <Skeleton size="image" />
+          <Skeleton size="image" />
+        </div>
+      </main>
+    );
+  }
+
+  return (
+    <main className={styles.page}>
+      <header className={styles.header}>
+        <Image src="/assets/img/logomiau.png" alt="MiAu" width={80} height={78} priority className={styles.logo} />
+        <p className={styles.eyebrow}>Passo 2 de 5 · Preferências</p>
+        <h1 className={styles.title}>Como é o seu companheiro ideal?</h1>
+        <p className={styles.subtitle}>Marque só o que importa para você. Usamos as respostas para mostrar os animais mais compatíveis.</p>
+      </header>
+      <div className={styles.content}>
+        <form onSubmit={enviar} noValidate className={styles.form}>
+          <Card className={styles.section}>
+            <h2 className={styles.sectionTitle}>Saúde do bichinho</h2>
+            <p className={styles.sectionText}>Cuidados de saúde mudam muito a rotina e o orçamento.</p>
+            <Checkbox label="Precisa já estar castrado e vacinado" {...marcavel("precisaCastradoVacinado")} />
+            <Checkbox label="Não pode ter nenhuma doença" {...marcavel("semDoenca")} />
+            <Checkbox label="Não pode ter alergia" {...marcavel("semAlergia")} />
+          </Card>
+          {erro && <Alert>{erro}</Alert>}
+          {salvo && <Alert tone="success">Preferências salvas! Já podemos buscar o seu match. 🐾</Alert>}
+          <div className={styles.actions}>
+            <Button type="submit" fullWidth loading={enviando}>
+              {enviando ? "Salvando..." : "Salvar preferências"}
+            </Button>
+            <LinkButton href={ROTAS.adotante.perfil} variant="ghost" fullWidth>
+              Voltar para o meu perfil
+            </LinkButton>
+          </div>
+        </form>
+      </div>
+    </main>
+  );
+}
