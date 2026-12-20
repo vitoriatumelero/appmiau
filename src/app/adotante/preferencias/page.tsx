@@ -3,11 +3,11 @@
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
-import { Alert, Button, Card, Checkbox, CheckboxGroup, LinkButton, Skeleton, TextArea } from "@/components/ui";
+import { Alert, Button, Card, Checkbox, CheckboxGroup, LinkButton, OptionGroup, Skeleton, TextArea } from "@/components/ui";
 import { textoContadorLetras } from "@/lib/adotantes/textos";
 import { DETALHE_PORTE_MAXIMO } from "@/lib/validation/preferenciasPet";
 import { ROTAS } from "@/lib/inicio/rotas";
-import { criarPreferenciasIniciais, OPCOES_PORTE } from "@/lib/preferencias/opcoes";
+import { criarPreferenciasIniciais, OPCOES_FASE_DE_VIDA, OPCOES_PORTE } from "@/lib/preferencias/opcoes";
 import type { PreferenciasPet } from "@/models";
 import { lerAdotante, salvarPreferenciasPet } from "@/services/adotantes";
 import { observarSessao } from "@/services/auth";
@@ -159,6 +159,21 @@ export default function PreferenciasPetPage() {
               maxLength={DETALHE_PORTE_MAXIMO}
               value={valores.portesDetalhe}
               onChange={(e) => alterar("portesDetalhe", e.target.value)}
+            />
+          </Card>
+          <Card className={styles.section}>
+            <h2 className={styles.sectionTitle}>Fase de vida</h2>
+            <p className={styles.sectionText}>Filhotes pedem energia e paciência; adultos e idosos costumam ser mais tranquilos.</p>
+            <OptionGroup
+              legend="Qual fase combina com a sua rotina?"
+              options={OPCOES_FASE_DE_VIDA}
+              value={valores.faseDeVida}
+              onChange={(fase) => alterar("faseDeVida", fase)}
+            />
+            <Checkbox
+              label="Aceito animais especiais ou idosos"
+              description="Cegos, amputados, paraplégicos ou com cuidados contínuos."
+              {...marcavel("aceitaEspeciais")}
             />
           </Card>
           {erro && <Alert>{erro}</Alert>}
