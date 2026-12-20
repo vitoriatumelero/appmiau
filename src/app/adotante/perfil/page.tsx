@@ -206,6 +206,11 @@ export default function PerfilAdotantePage() {
             <Button type="submit" fullWidth loading={enviando}>
               {enviando ? "Salvando..." : "Salvar perfil"}
             </Button>
+            {salvo && (
+              <LinkButton href={ROTAS.adotante.preferencias} fullWidth>
+                Continuar: o que você procura
+              </LinkButton>
+            )}
             <LinkButton href={ROTAS.inicio} variant="ghost" fullWidth>
               Voltar para o início
             </LinkButton>
