@@ -127,6 +127,20 @@ export default function PreferenciasPetPage() {
             <Checkbox label="Não pode ter nenhuma doença" {...marcavel("semDoenca")} />
             <Checkbox label="Não pode ter alergia" {...marcavel("semAlergia")} />
           </Card>
+          <Card className={styles.section}>
+            <h2 className={styles.sectionTitle}>Energia e pelagem</h2>
+            <p className={styles.sectionText}>Pense no tempo que você tem para passear, brincar e escovar.</p>
+            <Checkbox
+              label="Precisa ser ativo e brincalhão"
+              description="Tenho disponibilidade para passear todos os dias."
+              {...marcavel("precisaAtivo")}
+            />
+            <Checkbox
+              label="Não pode ser peludo"
+              description="Prefiro um animal que não solte muito pelo."
+              {...marcavel("semPeludo")}
+            />
+          </Card>
           {erro && <Alert>{erro}</Alert>}
           {salvo && <Alert tone="success">Preferências salvas! Já podemos buscar o seu match. 🐾</Alert>}
           <div className={styles.actions}>
