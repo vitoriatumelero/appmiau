@@ -205,6 +205,12 @@ export default function PreferenciasPetPage() {
               {textoResumoCriterios(valores)}
             </p>
           </Card>
+          <Card className={styles.note}>
+            <span className={styles.noteIcon} aria-hidden="true">
+              💡
+            </span>
+            <p className={styles.noteText}>Você pode mudar estas respostas quando quiser, e a sua lista de animais se ajusta.</p>
+          </Card>
           {erro && <Alert>{erro}</Alert>}
           {salvo && <Alert tone="success">Preferências salvas! Já podemos buscar o seu match. 🐾</Alert>}
           <div className={styles.actions}>
