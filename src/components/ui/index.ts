@@ -5,6 +5,7 @@ export { Badge } from "./Badge";
 export { Button, LinkButton } from "./Button";
 export { Card } from "./Card";
 export { Checkbox } from "./Checkbox";
+export { CheckboxGroup, type CheckboxOption } from "./CheckboxGroup";
 export { ChoiceCard } from "./ChoiceCard";
 export { EmptyState } from "./EmptyState";
 export { ImageUpload } from "./ImageUpload";
