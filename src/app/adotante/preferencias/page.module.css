@@ -20,3 +20,5 @@
 .srOnly { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 @media (min-width: 768px) { .page { padding-top: 48px; } .title { font-size: 1.8rem; } }
 .resumo { margin: 0; padding: 10px 14px; border-radius: var(--radius-sm); background: var(--color-primary-soft); color: var(--color-primary-stronger); font-weight: 700; font-size: 0.95rem; }
+.section + .section { position: relative; }
+.sectionTitle::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 50%; background: var(--color-primary); }
