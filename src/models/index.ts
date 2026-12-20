@@ -78,6 +78,29 @@ export interface RespostasResponsabilidade {
   motivoDevolucao: string;
 }
 
+/** Fase de vida que a pessoa procura: filhote cheio de energia ou adulto/idoso mais calmo. */
+export type FaseDeVida = "filhote" | "adulto_idoso" | "indiferente";
+
+/** Respostas do Formulário 1 (preferências sobre o pet). */
+export interface PreferenciasPet {
+  precisaCastradoVacinado: boolean;
+  semDoenca: boolean;
+  semAlergia: boolean;
+  /** Quer um animal ativo e brincalhão, com disponibilidade para passear. */
+  precisaAtivo: boolean;
+  /** Portes aceitos; vazio significa qualquer porte. */
+  portes: Porte[];
+  /** Detalhes livres sobre o porte desejado. */
+  portesDetalhe: string;
+  /** Não quer animal de pelo longo, que solta muito pelo. */
+  semPeludo: boolean;
+  faseDeVida: FaseDeVida;
+  aceitaEspeciais: boolean;
+  /** Verdadeiro: os itens marcados são só preferência (pontuam); falso: são necessidade (filtram). */
+  apenasPreferencia: boolean;
+  atualizadoEm?: number;
+}
+
 /** Perfil do adotante (coleção Adotantes, um documento por usuário). */
 export interface AdotanteDoc {
   uid: string;
@@ -86,6 +109,7 @@ export interface AdotanteDoc {
   whatsapp: string;
   bio: string;
   fotoUrl?: string;
+  preferencias?: PreferenciasPet;
   responsabilidade?: RespostasResponsabilidade;
   atualizadoEm?: number;
 }
