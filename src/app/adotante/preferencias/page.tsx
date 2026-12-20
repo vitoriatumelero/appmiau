@@ -6,6 +6,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Alert, Button, Card, Checkbox, CheckboxGroup, LinkButton, OptionGroup, Skeleton, TextArea } from "@/components/ui";
 import { textoContadorLetras } from "@/lib/adotantes/textos";
 import { DETALHE_PORTE_MAXIMO } from "@/lib/validation/preferenciasPet";
+import { textoResumoCriterios } from "@/lib/preferencias/resumo";
 import { ROTAS } from "@/lib/inicio/rotas";
 import { criarPreferenciasIniciais, OPCOES_FASE_DE_VIDA, OPCOES_PORTE } from "@/lib/preferencias/opcoes";
 import type { PreferenciasPet } from "@/models";
@@ -175,6 +176,20 @@ export default function PreferenciasPetPage() {
               description="Cegos, amputados, paraplégicos ou com cuidados contínuos."
               {...marcavel("aceitaEspeciais")}
             />
+          </Card>
+          <Card className={styles.section}>
+            <h2 className={styles.sectionTitle}>Quão importante é isso?</h2>
+            <p className={styles.sectionText}>
+              Itens de necessidade escondem os animais que não combinam. Itens de preferência só mudam a ordem da lista.
+            </p>
+            <Checkbox
+              label="Tenho apenas preferência nos itens assinalados"
+              description="Não é extrema necessidade: ainda quero ver animais que atendam só parte do que marquei."
+              {...marcavel("apenasPreferencia")}
+            />
+            <p className={styles.resumo} aria-live="polite">
+              {textoResumoCriterios(valores)}
+            </p>
           </Card>
           {erro && <Alert>{erro}</Alert>}
           {salvo && <Alert tone="success">Preferências salvas! Já podemos buscar o seu match. 🐾</Alert>}
