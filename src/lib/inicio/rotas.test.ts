@@ -42,3 +42,10 @@ describe("fluxo da semana 1", () => {
     expect(ROTAS.inicio).toBe("/inicio");
   });
 });
+
+describe("rotas do adotante", () => {
+  it("separa o perfil, as preferências e o feed", () => {
+    expect(ROTAS.adotante.preferencias).toBe("/adotante/preferencias");
+    expect(new Set([ROTAS.adotante.perfil, ROTAS.adotante.preferencias, ROTAS.adotante.feed]).size).toBe(3);
+  });
+});
