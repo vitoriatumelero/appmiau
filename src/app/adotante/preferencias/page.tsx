@@ -3,9 +3,11 @@
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
-import { Alert, Button, Card, Checkbox, LinkButton, Skeleton } from "@/components/ui";
+import { Alert, Button, Card, Checkbox, CheckboxGroup, LinkButton, Skeleton, TextArea } from "@/components/ui";
+import { textoContadorLetras } from "@/lib/adotantes/textos";
+import { DETALHE_PORTE_MAXIMO } from "@/lib/validation/preferenciasPet";
 import { ROTAS } from "@/lib/inicio/rotas";
-import { criarPreferenciasIniciais } from "@/lib/preferencias/opcoes";
+import { criarPreferenciasIniciais, OPCOES_PORTE } from "@/lib/preferencias/opcoes";
 import type { PreferenciasPet } from "@/models";
 import { lerAdotante, salvarPreferenciasPet } from "@/services/adotantes";
 import { observarSessao } from "@/services/auth";
@@ -139,6 +141,24 @@ export default function PreferenciasPetPage() {
               label="Não pode ser peludo"
               description="Prefiro um animal que não solte muito pelo."
               {...marcavel("semPeludo")}
+            />
+          </Card>
+          <Card className={styles.section}>
+            <h2 className={styles.sectionTitle}>Porte</h2>
+            <p className={styles.sectionText}>Sem nenhum marcado, mostramos animais de qualquer tamanho.</p>
+            <CheckboxGroup
+              legend="Quais portes combinam com a sua casa?"
+              options={OPCOES_PORTE}
+              value={valores.portes}
+              onChange={(portes) => alterar("portes", portes)}
+            />
+            <TextArea
+              label="Quer detalhar? (opcional)"
+              placeholder="Ex.: moro em apartamento pequeno, prefiro um cão que caiba no colo."
+              hint={textoContadorLetras(valores.portesDetalhe.length, DETALHE_PORTE_MAXIMO)}
+              maxLength={DETALHE_PORTE_MAXIMO}
+              value={valores.portesDetalhe}
+              onChange={(e) => alterar("portesDetalhe", e.target.value)}
             />
           </Card>
           {erro && <Alert>{erro}</Alert>}
