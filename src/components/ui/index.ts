@@ -11,6 +11,7 @@ export { EmptyState } from "./EmptyState";
 export { ImageUpload } from "./ImageUpload";
 export { OptionGroup, type Option } from "./OptionGroup";
 export { PetCard } from "./PetCard";
+export { SimNaoGroup } from "./SimNaoGroup";
 export { Skeleton } from "./Skeleton";
 export { StepList } from "./StepList";
 export { TextArea } from "./TextArea";
