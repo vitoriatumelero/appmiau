@@ -144,6 +144,20 @@ export default function EstiloDeVidaPage() {
               {...simNao("apartamentoTelado")}
             />
           </Card>
+          <Card className={styles.section}>
+            <h2 className={styles.sectionTitle}>Rotina e cuidados</h2>
+            <p className={styles.sectionText}>Ração, vacinas e consultas fazem parte da vida de um bichinho.</p>
+            <SimNaoGroup
+              legend="Você tem condições financeiras para ração, vacinas e emergências veterinárias?"
+              {...simNao("temCondicoesFinanceiras")}
+            />
+            <SimNaoGroup
+              legend="Você tem paciência para o período de adaptação comportamental?"
+              hint="Nas primeiras semanas é normal o animal estranhar a casa, chorar ou fazer bagunça."
+              {...simNao("temPaciencia")}
+            />
+            <SimNaoGroup legend="Há crianças pequenas ou pessoas idosas na casa?" {...simNao("criancasOuIdosos")} />
+          </Card>
           {erro && <Alert>{erro}</Alert>}
           {salvo && <Alert tone="success">Respostas salvas! Obrigada por adotar com responsabilidade. 🐾</Alert>}
           <div className={styles.actions}>
