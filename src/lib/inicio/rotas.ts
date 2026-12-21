@@ -7,6 +7,7 @@ export const ROTAS = {
   adotante: {
     perfil: "/adotante/perfil",
     preferencias: "/adotante/preferencias",
+    estiloDeVida: "/adotante/estilo-de-vida",
     feed: "/adocao",
   },
   ong: {
