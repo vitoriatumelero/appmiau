@@ -76,6 +76,7 @@ export interface RespostasResponsabilidade {
   criancasOuIdosos: boolean;
   /** Resposta aberta sobre motivos que levariam à devolução. */
   motivoDevolucao: string;
+  atualizadoEm?: number;
 }
 
 /** Fase de vida que a pessoa procura: filhote cheio de energia ou adulto/idoso mais calmo. */
