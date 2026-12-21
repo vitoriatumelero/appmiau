@@ -24,3 +24,5 @@
 .note { display: flex; gap: 12px; align-items: flex-start; }
 .noteIcon { font-size: 1.4rem; line-height: 1.2; }
 .noteText { margin: 0; color: var(--color-text-muted); font-size: 0.95rem; }
+.section fieldset, .section label { scroll-margin-block: 24px; }
+.note { background: var(--color-primary-soft); }
