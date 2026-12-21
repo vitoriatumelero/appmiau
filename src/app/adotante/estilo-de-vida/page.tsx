@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import { Alert, Button, Card, LinkButton, SimNaoGroup, Skeleton, TextArea } from "@/components/ui";
 import { textoContadorLetras } from "@/lib/adotantes/textos";
+import { textoProgresso } from "@/lib/estiloDeVida/resumo";
 import { criarRespostasIniciais, respostasParaEdicao, type CampoSimNao, type RespostasEmEdicao } from "@/lib/estiloDeVida/opcoes";
 import { ROTAS } from "@/lib/inicio/rotas";
 import { MOTIVO_MAXIMO, montarRespostas, validarEstiloDeVida, type EstiloDeVidaErrors } from "@/lib/validation/estiloDeVida";
@@ -172,6 +173,9 @@ export default function EstiloDeVidaPage() {
               onChange={(e) => alterar("motivoDevolucao", e.target.value)}
             />
           </Card>
+          <p className={styles.progresso} aria-live="polite">
+            {textoProgresso(valores)}
+          </p>
           {erro && <Alert>{erro}</Alert>}
           {salvo && <Alert tone="success">Respostas salvas! Obrigada por adotar com responsabilidade. 🐾</Alert>}
           <div className={styles.actions}>
