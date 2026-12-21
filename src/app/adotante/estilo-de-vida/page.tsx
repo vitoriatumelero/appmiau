@@ -130,6 +130,20 @@ export default function EstiloDeVidaPage() {
             )}
             <SimNaoGroup legend="Se você se mudar, levaria o animal junto?" {...simNao("levariaNaMudanca")} />
           </Card>
+          <Card className={styles.section}>
+            <h2 className={styles.sectionTitle}>Segurança do lar</h2>
+            <p className={styles.sectionText}>Fugas e acidentes são a causa mais comum de bichinhos perdidos.</p>
+            <SimNaoGroup
+              legend="Sua casa tem portão seguro, sem acesso à rua?"
+              hint="Se você mora em apartamento, responda “Não” e conte sobre a tela na próxima pergunta."
+              {...simNao("casaSegura")}
+            />
+            <SimNaoGroup
+              legend="Seu apartamento é telado ou você pretende telar antes de adotar?"
+              hint="Gatos precisam de telas nas janelas e na sacada."
+              {...simNao("apartamentoTelado")}
+            />
+          </Card>
           {erro && <Alert>{erro}</Alert>}
           {salvo && <Alert tone="success">Respostas salvas! Obrigada por adotar com responsabilidade. 🐾</Alert>}
           <div className={styles.actions}>
