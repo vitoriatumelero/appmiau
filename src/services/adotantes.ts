@@ -1,4 +1,4 @@
-import type { AdotanteDoc, InteresseDoc, PreferenciasPet } from "@/models";
+import type { AdotanteDoc, InteresseDoc, PreferenciasPet, RespostasResponsabilidade } from "@/models";
 import { agruparInteressados, uidsDosInteressados, type Interessado } from "@/lib/adotantes/interessados";
 import { normalizarWhatsapp } from "@/lib/ong/contato";
 import type { PerfilAdotanteInput } from "@/lib/validation/perfilAdotante";
@@ -52,4 +52,27 @@ export async function salvarPreferenciasPet(uid: string, dados: PreferenciasPet)
   };
   await salvarDocumento(COLLECTIONS.adotantes, uid, { preferencias });
   return preferencias;
+}
+
+/** Lê o Formulário 2 já respondido, ou null se a pessoa ainda não preencheu. */
+export async function lerResponsabilidade(uid: string): Promise<RespostasResponsabilidade | null> {
+  const perfil = await lerAdotante(uid);
+  return perfil?.responsabilidade ?? null;
+}
+
+/** Salva o Formulário 2 no perfil do adotante (que precisa existir) sem mexer nos outros dados. */
+export async function salvarResponsabilidade(uid: string, dados: RespostasResponsabilidade): Promise<RespostasResponsabilidade> {
+  if (!(await lerAdotante(uid))) {
+    throw new AppError("perfil/inexistente", "Complete o seu perfil antes de responder sobre o seu estilo de vida.");
+  }
+  const { proprietarioPermite, ...resto } = dados;
+  const responsabilidade: RespostasResponsabilidade = {
+    ...resto,
+    // O proprietário só importa para quem mora de aluguel.
+    ...(dados.moraDeAluguel && proprietarioPermite !== undefined ? { proprietarioPermite } : {}),
+    motivoDevolucao: dados.motivoDevolucao.trim().replace(/\s+/g, " "),
+    atualizadoEm: Date.now(),
+  };
+  await salvarDocumento(COLLECTIONS.adotantes, uid, { responsabilidade });
+  return responsabilidade;
 }
