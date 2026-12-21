@@ -173,6 +173,14 @@ export default function EstiloDeVidaPage() {
               onChange={(e) => alterar("motivoDevolucao", e.target.value)}
             />
           </Card>
+          <Card className={styles.note}>
+            <span className={styles.noteIcon} aria-hidden="true">
+              🔒
+            </span>
+            <p className={styles.noteText}>
+              Estas respostas são vistas só pelas ONGs dos animais em que você demonstrar interesse. Seja sincera: a ONG quer acertar o lar, não julgar.
+            </p>
+          </Card>
           <p className={styles.progresso} aria-live="polite">
             {textoProgresso(valores)}
           </p>
