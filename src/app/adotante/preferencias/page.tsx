@@ -217,6 +217,11 @@ export default function PreferenciasPetPage() {
             <Button type="submit" fullWidth loading={enviando}>
               {enviando ? "Salvando..." : "Salvar preferências"}
             </Button>
+            {salvo && (
+              <LinkButton href={ROTAS.adotante.estiloDeVida} fullWidth>
+                Continuar: o seu estilo de vida
+              </LinkButton>
+            )}
             <LinkButton href={ROTAS.adotante.perfil} variant="ghost" fullWidth>
               Voltar para o meu perfil
             </LinkButton>
