@@ -37,3 +37,12 @@ describe("validarEstiloDeVida", () => {
     expect(validarEstiloDeVida({ ...completo(), motivoDevolucao: "a".repeat(MOTIVO_MAXIMO + 1) }).motivoDevolucao).toMatch(/no máximo/);
   });
 });
+
+describe("montarRespostas", () => {
+  it("guarda o proprietário só para quem mora de aluguel e limpa o texto", async () => {
+    const { montarRespostas } = await import("./estiloDeVida");
+    const alugado = montarRespostas({ ...completo(), moraDeAluguel: true, proprietarioPermite: true, motivoDevolucao: "  muda   de cidade " });
+    expect(alugado).toMatchObject({ moraDeAluguel: true, proprietarioPermite: true, motivoDevolucao: "muda de cidade" });
+    expect("proprietarioPermite" in montarRespostas(completo())).toBe(false);
+  });
+});
