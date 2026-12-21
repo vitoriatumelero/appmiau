@@ -1,0 +1,147 @@
+"use client";
+
+import Image from "next/image";
+import { useRouter } from "next/navigation";
+import { useEffect, useState, type FormEvent } from "react";
+import { Alert, Button, Card, LinkButton, SimNaoGroup, Skeleton } from "@/components/ui";
+import { criarRespostasIniciais, respostasParaEdicao, type CampoSimNao, type RespostasEmEdicao } from "@/lib/estiloDeVida/opcoes";
+import { ROTAS } from "@/lib/inicio/rotas";
+import { montarRespostas, validarEstiloDeVida, type EstiloDeVidaErrors } from "@/lib/validation/estiloDeVida";
+import { lerAdotante, salvarResponsabilidade } from "@/services/adotantes";
+import { observarSessao } from "@/services/auth";
+import { friendlyMessage } from "@/services/firebase";
+import styles from "./page.module.css";
+
+export default function EstiloDeVidaPage() {
+  const router = useRouter();
+  const [carregando, setCarregando] = useState(true);
+  const [uid, setUid] = useState("");
+  const [erro, setErro] = useState("");
+  const [valores, setValores] = useState<RespostasEmEdicao>(criarRespostasIniciais);
+  const [erros, setErros] = useState<EstiloDeVidaErrors>({});
+  const [enviando, setEnviando] = useState(false);
+  const [salvo, setSalvo] = useState(false);
+
+  useEffect(() => {
+    let cancelado = false;
+    let cancelar = () => {};
+    try {
+      cancelar = observarSessao((user) => {
+        if (cancelado) return;
+        if (!user) {
+          router.replace(ROTAS.login);
+          return;
+        }
+        setUid(user.uid);
+        lerAdotante(user.uid)
+          .then((perfil) => {
+            if (cancelado) return;
+            if (!perfil) {
+              router.replace(ROTAS.adotante.perfil);
+              return;
+            }
+            if (perfil.responsabilidade) setValores(respostasParaEdicao(perfil.responsabilidade));
+          })
+          .catch((err) => {
+            if (!cancelado) setErro(friendlyMessage(err));
+          })
+          .finally(() => {
+            if (!cancelado) setCarregando(false);
+          });
+      });
+    } catch (err) {
+      queueMicrotask(() => {
+        if (cancelado) return;
+        setErro(friendlyMessage(err));
+        setCarregando(false);
+      });
+    }
+    return () => {
+      cancelado = true;
+      cancelar();
+    };
+  }, [router]);
+
+  const alterar = <K extends keyof RespostasEmEdicao>(campo: K, valor: RespostasEmEdicao[K]) => {
+    setValores((v) => ({ ...v, [campo]: valor }));
+    setSalvo(false);
+    setErros((atual) => ({ ...atual, [campo]: undefined }));
+  };
+
+  const simNao = (campo: CampoSimNao) => ({
+    value: valores[campo],
+    error: erros[campo],
+    onChange: (valor: boolean) => alterar(campo, valor),
+  });
+
+  async function enviar(e: FormEvent) {
+    e.preventDefault();
+    setErro("");
+    setSalvo(false);
+    const novosErros = validarEstiloDeVida(valores);
+    setErros(novosErros);
+    if (Object.keys(novosErros).length > 0) {
+      requestAnimationFrame(() => document.querySelector<HTMLElement>("[aria-invalid='true']")?.focus());
+      return;
+    }
+    setEnviando(true);
+    try {
+      await salvarResponsabilidade(uid, montarRespostas(valores));
+      setSalvo(true);
+      requestAnimationFrame(() => document.querySelector<HTMLElement>("[role='status']")?.scrollIntoView({ block: "center" }));
+    } catch (err) {
+      setErro(friendlyMessage(err));
+    } finally {
+      setEnviando(false);
+    }
+  }
+
+  if (carregando) {
+    return (
+      <main className={styles.page} aria-busy="true">
+        <p className={styles.srOnly} role="status">
+          Carregando as suas respostas...
+        </p>
+        <div className={styles.content}>
+          <Skeleton size="title" />
+          <Skeleton size="image" />
+          <Skeleton size="image" />
+        </div>
+      </main>
+    );
+  }
+
+  return (
+    <main className={styles.page}>
+      <header className={styles.header}>
+        <Image src="/assets/img/logomiau.png" alt="MiAu" width={80} height={78} priority className={styles.logo} />
+        <p className={styles.eyebrow}>Passo 3 de 5 · Estilo de vida</p>
+        <h1 className={styles.title}>Vamos falar sobre a sua rotina</h1>
+        <p className={styles.subtitle}>Adoção responsável começa com sinceridade. Não há resposta certa: queremos o melhor lar para cada bichinho.</p>
+      </header>
+      <div className={styles.content}>
+        <form onSubmit={enviar} noValidate className={styles.form}>
+          <Card className={styles.section}>
+            <h2 className={styles.sectionTitle}>Moradia</h2>
+            <p className={styles.sectionText}>Onde o seu novo amigo vai viver.</p>
+            <SimNaoGroup legend="Você mora de aluguel?" {...simNao("moraDeAluguel")} />
+            {valores.moraDeAluguel === true && (
+              <SimNaoGroup legend="O proprietário permite animais?" {...simNao("proprietarioPermite")} />
+            )}
+            <SimNaoGroup legend="Se você se mudar, levaria o animal junto?" {...simNao("levariaNaMudanca")} />
+          </Card>
+          {erro && <Alert>{erro}</Alert>}
+          {salvo && <Alert tone="success">Respostas salvas! Obrigada por adotar com responsabilidade. 🐾</Alert>}
+          <div className={styles.actions}>
+            <Button type="submit" fullWidth loading={enviando}>
+              {enviando ? "Salvando..." : "Salvar respostas"}
+            </Button>
+            <LinkButton href={ROTAS.adotante.preferencias} variant="ghost" fullWidth>
+              Voltar para as preferências
+            </LinkButton>
+          </div>
+        </form>
+      </div>
+    </main>
+  );
+}
