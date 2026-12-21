@@ -3,10 +3,11 @@
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
-import { Alert, Button, Card, LinkButton, SimNaoGroup, Skeleton } from "@/components/ui";
+import { Alert, Button, Card, LinkButton, SimNaoGroup, Skeleton, TextArea } from "@/components/ui";
+import { textoContadorLetras } from "@/lib/adotantes/textos";
 import { criarRespostasIniciais, respostasParaEdicao, type CampoSimNao, type RespostasEmEdicao } from "@/lib/estiloDeVida/opcoes";
 import { ROTAS } from "@/lib/inicio/rotas";
-import { montarRespostas, validarEstiloDeVida, type EstiloDeVidaErrors } from "@/lib/validation/estiloDeVida";
+import { MOTIVO_MAXIMO, montarRespostas, validarEstiloDeVida, type EstiloDeVidaErrors } from "@/lib/validation/estiloDeVida";
 import { lerAdotante, salvarResponsabilidade } from "@/services/adotantes";
 import { observarSessao } from "@/services/auth";
 import { friendlyMessage } from "@/services/firebase";
@@ -157,6 +158,19 @@ export default function EstiloDeVidaPage() {
               {...simNao("temPaciencia")}
             />
             <SimNaoGroup legend="Há crianças pequenas ou pessoas idosas na casa?" {...simNao("criancasOuIdosos")} />
+          </Card>
+          <Card className={styles.section}>
+            <h2 className={styles.sectionTitle}>Compromisso com a adoção</h2>
+            <p className={styles.sectionText}>Um animal adotado é para a vida toda. Responda com calma.</p>
+            <TextArea
+              label="Tem algum motivo que te faria devolver o animal? Tem certeza que deseja adotar neste momento?"
+              placeholder="Ex.: Tenho certeza. Só pensaria em devolver se... "
+              hint={textoContadorLetras(valores.motivoDevolucao.length, MOTIVO_MAXIMO)}
+              maxLength={MOTIVO_MAXIMO}
+              value={valores.motivoDevolucao}
+              error={erros.motivoDevolucao}
+              onChange={(e) => alterar("motivoDevolucao", e.target.value)}
+            />
           </Card>
           {erro && <Alert>{erro}</Alert>}
           {salvo && <Alert tone="success">Respostas salvas! Obrigada por adotar com responsabilidade. 🐾</Alert>}
