@@ -20,3 +20,32 @@ O animal sai do feed quando:
 - o adotante desmarcou "apenas preferência" e algum critério marcado **não atende**.
 
 Critérios sem resposta (ficha de saúde pendente) nunca bloqueiam: viram um alerta.
+
+## Etapa 2: pontuação por afinidade
+
+A nota vai de 0 a 100: soma dos pesos dos critérios atendidos dividida pela soma dos pesos de todos os critérios marcados (parcial vale metade; desconhecido fica de fora). Sem critérios marcados, a nota base é 70.
+
+| Critério | Peso |
+| --- | --- |
+| Castrado e vacinado | 15 |
+| Sem doença | 15 |
+| Porte aceito | 15 |
+| Fase de vida | 15 |
+| Sem alergia | 10 |
+| Ativo e brincalhão | 10 |
+| Sem pelo longo | 10 |
+| Animais especiais | 10 |
+
+Depois, a rotina e a casa ajustam a nota: sem portão seguro ou tela (-10 para cães, -15 para gatos), sem paciência para animal ativo ou com cuidados (-10) e animal calmo com crianças ou idosos em casa (+5).
+
+## Selo de afinidade
+
+- 85 ou mais: "Combina muito com você"
+- 65 a 84: "Boa combinação"
+- abaixo de 65: "Pode combinar"
+
+O resultado traz `motivos` (por que combina) e `alertas` (pontos de atenção) para mostrar no cartão do animal.
+
+## Testes
+
+`npx vitest run src/lib/compatibility` cobre cada etapa e cenários completos de match, sem depender de rede.
