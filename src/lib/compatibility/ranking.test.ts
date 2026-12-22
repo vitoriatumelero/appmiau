@@ -12,8 +12,10 @@ describe("ranquearAnimais", () => {
 
   it("ordena do maior para o menor score", () => {
     const lista = ranquearAnimais([bella, luna, branquinha], perfil);
-    expect(lista.map((i) => i.animal.nome)).toEqual(["Branquinha", "Luna", "Bella"]);
-    expect(lista[0].match.score).toBeGreaterThan(lista[2].match.score);
+    // Bella e Luna empatam em 50 pontos (cada uma falha em um critério), então Bella vem antes pela ordem alfabética.
+    expect(lista.map((i) => i.animal.nome)).toEqual(["Branquinha", "Bella", "Luna"]);
+    expect(lista[0].match.score).toBe(100);
+    expect(lista[1].match.score).toBe(lista[2].match.score);
   });
 
   it("desempata por ordem alfabética", () => {
