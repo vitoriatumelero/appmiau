@@ -1,34 +1,7 @@
 import { describe, expect, it } from "vitest";
-import type { AnimalDoc, FichaPet } from "@/models";
 import { criarPreferenciasIniciais } from "@/lib/preferencias/opcoes";
 import { avaliarCriteriosDeSaude } from "./criterios";
-
-export const fichaSaudavel: FichaPet = {
-  castradoVacinado: true,
-  naoCastrado: false,
-  possuiDoenca: false,
-  saudavel: true,
-  srd: true,
-  possuiAlergia: false,
-  tomaRemedio: false,
-  animalEspecial: false,
-  observacoes: "",
-};
-
-export const criarAnimal = (extra: Partial<AnimalDoc> = {}): AnimalDoc => ({
-  id: "a1",
-  ongUid: "o1",
-  nome: "Branquinha",
-  especie: "gato",
-  porte: "P",
-  faixaEtaria: "adulto",
-  nivelEnergia: "moderado",
-  pelagem: "curta",
-  descricao: "Dócil",
-  status: "disponivel",
-  ficha: fichaSaudavel,
-  ...extra,
-});
+import { criarAnimal, fichaSaudavel } from "./exemplos";
 
 describe("avaliarCriteriosDeSaude", () => {
   it("não avalia nada quando nada foi marcado", () => {
