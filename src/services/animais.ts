@@ -9,6 +9,10 @@ export async function listarAnimaisDaOng(ongUid: string): Promise<AnimalDoc[]> {
   return ordenarAnimais(animais);
 }
 
+/** Vitrine de adoção: todos os animais ainda disponíveis, de qualquer ONG. */
+export const listarAnimaisDisponiveis = () =>
+  listarPorCampo<AnimalDoc>(COLLECTIONS.animais, "status", "disponivel");
+
 export function ordenarAnimais(animais: AnimalDoc[]): AnimalDoc[] {
   const peso = (a: AnimalDoc) => (a.status === "adotado" ? 1 : 0);
   return [...animais].sort((a, b) => peso(a) - peso(b) || (b.criadoEm ?? 0) - (a.criadoEm ?? 0));
