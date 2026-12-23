@@ -112,6 +112,8 @@ export interface AdotanteDoc {
   fotoUrl?: string;
   preferencias?: PreferenciasPet;
   responsabilidade?: RespostasResponsabilidade;
+  /** Ids dos animais marcados como "Não Interessado"; não voltam para o feed. */
+  naoInteressados?: string[];
   atualizadoEm?: number;
 }
 
