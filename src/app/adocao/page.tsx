@@ -167,9 +167,14 @@ export default function AdocaoPage() {
           </Card>
         )}
         {feed.length > 0 && (
-          <p className={styles.count} role="status">
-            {textoQuantidadeFeed(feed.length)}
-          </p>
+          <div className={styles.toolbar}>
+            <p className={styles.count} role="status">
+              {textoQuantidadeFeed(feed.length)}
+            </p>
+            <LinkButton href={ROTAS.adotante.preferencias} variant="ghost">
+              Ajustar preferências
+            </LinkButton>
+          </div>
         )}
         {feed.length === 0 && !erro && (
           <>

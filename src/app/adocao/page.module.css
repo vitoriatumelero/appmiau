@@ -59,3 +59,4 @@
 .toastAction { text-decoration: underline; }
 .toastClose { font-size: 1.4rem; padding: 0 10px; }
 .toastAction:focus-visible, .toastClose:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.8); }
+.toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
