@@ -6,7 +6,7 @@ import { AdocaoCard } from "@/components/adocao/AdocaoCard";
 import { Alert, Avatar, Button, Card, EmptyState, LinkButton, Skeleton } from "@/components/ui";
 import { conjuntoDeOcultos } from "@/lib/adocao/ocultos";
 import { formulariosPendentes, perfilParaMatch } from "@/lib/adocao/perfilMatch";
-import { textoQuantidadeFeed, textoRestaurar } from "@/lib/adocao/textos";
+import { textoOcultado, textoQuantidadeFeed, textoRestaurar } from "@/lib/adocao/textos";
 import { ranquearAnimais } from "@/lib/compatibility";
 import { ROTAS } from "@/lib/inicio/rotas";
 import type { AdotanteDoc, AnimalDoc } from "@/models";
@@ -25,6 +25,7 @@ export default function AdocaoPage() {
   const [animais, setAnimais] = useState<AnimalDoc[]>([]);
   const [erro, setErro] = useState("");
   const [ocupado, setOcupado] = useState(false);
+  const [ultimo, setUltimo] = useState<{ id: string; nome: string } | null>(null);
 
   useEffect(() => {
     let cancelado = false;
@@ -79,6 +80,21 @@ export default function AdocaoPage() {
     try {
       const naoInteressados = await ocultarAnimal(adotante.uid, animalId);
       setAdotante({ ...adotante, naoInteressados });
+      setUltimo({ id: animalId, nome: animais.find((a) => a.id === animalId)?.nome ?? "O animal" });
+    } catch (err) {
+      setErro(friendlyMessage(err));
+    } finally {
+      setOcupado(false);
+    }
+  }
+
+  async function desfazer() {
+    if (!adotante || !ultimo) return;
+    setOcupado(true);
+    try {
+      const naoInteressados = await restaurarAnimais(adotante.uid, ultimo.id);
+      setAdotante({ ...adotante, naoInteressados });
+      setUltimo(null);
     } catch (err) {
       setErro(friendlyMessage(err));
     } finally {
@@ -188,6 +204,17 @@ export default function AdocaoPage() {
           ))}
         </ul>
       </div>
+      {ultimo && (
+        <div className={styles.toast} role="status">
+          <span>{textoOcultado(ultimo.nome)}</span>
+          <button type="button" className={styles.toastAction} onClick={desfazer} disabled={ocupado}>
+            Desfazer
+          </button>
+          <button type="button" className={styles.toastClose} onClick={() => setUltimo(null)} aria-label="Fechar aviso">
+            ×
+          </button>
+        </div>
+      )}
     </main>
   );
 }
