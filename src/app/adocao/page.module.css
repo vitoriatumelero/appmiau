@@ -17,3 +17,11 @@
   .page { padding-top: 48px; }
   .title { font-size: 1.8rem; }
 }
+.count { margin: 0; color: var(--color-text-muted); font-weight: 700; }
+.feed { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
+@media (min-width: 640px) {
+  .feed { grid-template-columns: 1fr 1fr; align-items: start; }
+}
+@media (min-width: 960px) {
+  .feed { grid-template-columns: repeat(3, 1fr); }
+}

@@ -2,10 +2,15 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
+import { AdocaoCard } from "@/components/adocao/AdocaoCard";
 import { Alert, Avatar, Button, Skeleton } from "@/components/ui";
+import { conjuntoDeOcultos } from "@/lib/adocao/ocultos";
+import { perfilParaMatch } from "@/lib/adocao/perfilMatch";
+import { textoQuantidadeFeed } from "@/lib/adocao/textos";
+import { ranquearAnimais } from "@/lib/compatibility";
 import { ROTAS } from "@/lib/inicio/rotas";
 import type { AdotanteDoc, AnimalDoc } from "@/models";
-import { lerAdotante } from "@/services/adotantes";
+import { lerAdotante, ocultarAnimal } from "@/services/adotantes";
 import { listarAnimaisDisponiveis } from "@/services/animais";
 import { observarSessao } from "@/services/auth";
 import { friendlyMessage } from "@/services/firebase";
@@ -19,6 +24,7 @@ export default function AdocaoPage() {
   const [adotante, setAdotante] = useState<AdotanteDoc | null>(null);
   const [animais, setAnimais] = useState<AnimalDoc[]>([]);
   const [erro, setErro] = useState("");
+  const [ocupado, setOcupado] = useState(false);
 
   useEffect(() => {
     let cancelado = false;
@@ -61,6 +67,25 @@ export default function AdocaoPage() {
     };
   }, [router]);
 
+  const feed = useMemo(
+    () => (adotante ? ranquearAnimais(animais, perfilParaMatch(adotante), conjuntoDeOcultos(adotante.naoInteressados)) : []),
+    [adotante, animais],
+  );
+
+  async function naoInteressado(animalId: string) {
+    if (!adotante) return;
+    setErro("");
+    setOcupado(true);
+    try {
+      const naoInteressados = await ocultarAnimal(adotante.uid, animalId);
+      setAdotante({ ...adotante, naoInteressados });
+    } catch (err) {
+      setErro(friendlyMessage(err));
+    } finally {
+      setOcupado(false);
+    }
+  }
+
   const primeiroNome = useMemo(() => adotante?.nome.split(" ")[0] ?? "", [adotante]);
 
   if (estado === "carregando") {
@@ -96,7 +121,18 @@ export default function AdocaoPage() {
             </Button>
           </div>
         )}
-        <p>{animais.length} animais</p>
+        {feed.length > 0 && (
+          <p className={styles.count} role="status">
+            {textoQuantidadeFeed(feed.length)}
+          </p>
+        )}
+        <ul className={styles.feed}>
+          {feed.map((item) => (
+            <li key={item.animal.id}>
+              <AdocaoCard item={item} onNaoInteressado={naoInteressado} ocupado={ocupado} />
+            </li>
+          ))}
+        </ul>
       </div>
     </main>
   );
