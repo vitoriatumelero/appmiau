@@ -1,6 +1,7 @@
 import type { AdotanteDoc, InteresseDoc, PreferenciasPet, RespostasResponsabilidade } from "@/models";
 import { agruparInteressados, uidsDosInteressados, type Interessado } from "@/lib/adotantes/interessados";
 import { normalizarWhatsapp } from "@/lib/ong/contato";
+import { adicionarOculto, removerOculto } from "@/lib/adocao/ocultos";
 import type { PerfilAdotanteInput } from "@/lib/validation/perfilAdotante";
 import { AppError } from "./firebase";
 import { COLLECTIONS, lerDocumento, listarPorCampo, salvarDocumento } from "./db";
@@ -75,4 +76,21 @@ export async function salvarResponsabilidade(uid: string, dados: RespostasRespon
   };
   await salvarDocumento(COLLECTIONS.adotantes, uid, { responsabilidade });
   return responsabilidade;
+}
+
+/** Guarda o animal em "Não Interessado" para ele não aparecer mais no feed. */
+export async function ocultarAnimal(uid: string, animalId: string): Promise<string[]> {
+  const perfil = await lerAdotante(uid);
+  if (!perfil) throw new AppError("perfil/inexistente", "Complete o seu perfil antes de usar a lista de adoção.");
+  const naoInteressados = adicionarOculto(perfil.naoInteressados, animalId);
+  await salvarDocumento(COLLECTIONS.adotantes, uid, { naoInteressados });
+  return naoInteressados;
+}
+
+/** Devolve o animal ao feed (desfazer) ou, sem id, limpa toda a lista de ocultos. */
+export async function restaurarAnimais(uid: string, animalId?: string): Promise<string[]> {
+  const perfil = await lerAdotante(uid);
+  const naoInteressados = animalId ? removerOculto(perfil?.naoInteressados, animalId) : [];
+  await salvarDocumento(COLLECTIONS.adotantes, uid, { naoInteressados });
+  return naoInteressados;
 }
