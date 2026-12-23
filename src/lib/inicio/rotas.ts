@@ -9,6 +9,7 @@ export const ROTAS = {
     preferencias: "/adotante/preferencias",
     estiloDeVida: "/adotante/estilo-de-vida",
     feed: "/adocao",
+    animal: (id: string) => `/adocao/${id}`,
   },
   ong: {
     perfil: "/ong/perfil",
