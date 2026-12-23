@@ -21,3 +21,5 @@ Componentes de UI reutilizáveis. Toda tela nova deve usar estes componentes e a
 - `ui/Avatar`: foto redonda de uma pessoa (`nome`, `fotoUrl`, `size` `sm`, `md` ou `lg`); sem foto, mostra as iniciais e a imagem leva o nome como texto alternativo.
 - `ui/CheckboxGroup`: escolha de várias opções (`legend`, `options` com `value`, `label` e `description`, `value` como lista, `onChange`); caixas de seleção reais em cartões, com `hint` e `error` acessíveis. Usado para os portes aceitos.
 - `ui/SimNaoGroup`: pergunta de sim ou não (`legend`, `value` como `true`, `false` ou `null` quando ainda sem resposta, `onChange`, `hint`, `error`); usa o `OptionGroup`, então herda os botões de rádio acessíveis e o foco visível.
+- `adocao/SeloAfinidade`: selo do feed com o rótulo da afinidade e o percentual (`selo` e `score` vindos do algoritmo de compatibilidade); cores diferentes para `alta`, `boa` e `possivel`.
+- `adocao/AdocaoCard`: cartão do feed de adoção (foto, selo de afinidade, etiquetas, motivos do match e os botões "Quero Adotar" e "Não Interessado"); recebe um `AnimalComMatch` e `onNaoInteressado`.
