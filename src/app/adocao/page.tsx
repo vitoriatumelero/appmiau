@@ -3,14 +3,14 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { AdocaoCard } from "@/components/adocao/AdocaoCard";
-import { Alert, Avatar, Button, Skeleton } from "@/components/ui";
+import { Alert, Avatar, Button, Card, EmptyState, LinkButton, Skeleton } from "@/components/ui";
 import { conjuntoDeOcultos } from "@/lib/adocao/ocultos";
-import { perfilParaMatch } from "@/lib/adocao/perfilMatch";
-import { textoQuantidadeFeed } from "@/lib/adocao/textos";
+import { formulariosPendentes, perfilParaMatch } from "@/lib/adocao/perfilMatch";
+import { textoQuantidadeFeed, textoRestaurar } from "@/lib/adocao/textos";
 import { ranquearAnimais } from "@/lib/compatibility";
 import { ROTAS } from "@/lib/inicio/rotas";
 import type { AdotanteDoc, AnimalDoc } from "@/models";
-import { lerAdotante, ocultarAnimal } from "@/services/adotantes";
+import { lerAdotante, ocultarAnimal, restaurarAnimais } from "@/services/adotantes";
 import { listarAnimaisDisponiveis } from "@/services/animais";
 import { observarSessao } from "@/services/auth";
 import { friendlyMessage } from "@/services/firebase";
@@ -86,6 +86,23 @@ export default function AdocaoPage() {
     }
   }
 
+  const ocultos = adotante?.naoInteressados?.length ?? 0;
+  const pendentes = adotante ? formulariosPendentes(adotante) : [];
+
+  async function reverOcultos() {
+    if (!adotante) return;
+    setErro("");
+    setOcupado(true);
+    try {
+      const naoInteressados = await restaurarAnimais(adotante.uid);
+      setAdotante({ ...adotante, naoInteressados });
+    } catch (err) {
+      setErro(friendlyMessage(err));
+    } finally {
+      setOcupado(false);
+    }
+  }
+
   const primeiroNome = useMemo(() => adotante?.nome.split(" ")[0] ?? "", [adotante]);
 
   if (estado === "carregando") {
@@ -121,10 +138,47 @@ export default function AdocaoPage() {
             </Button>
           </div>
         )}
+        {pendentes.length > 0 && (
+          <Card>
+            <div className={styles.tip}>
+              <p className={styles.tipText}>
+                <strong>Deixe os matches mais certeiros.</strong> Faltam as suas respostas sobre: {pendentes.join(" e ")}.
+              </p>
+              <LinkButton href={!adotante?.preferencias ? ROTAS.adotante.preferencias : ROTAS.adotante.estiloDeVida} variant="secondary">
+                Responder agora
+              </LinkButton>
+            </div>
+          </Card>
+        )}
         {feed.length > 0 && (
           <p className={styles.count} role="status">
             {textoQuantidadeFeed(feed.length)}
           </p>
+        )}
+        {feed.length === 0 && !erro && (
+          <>
+            {animais.length === 0 ? (
+              <EmptyState icon="🐾" title="Ainda não há animais na vitrine" description="Assim que as ONGs cadastrarem novos amigos, eles aparecem aqui. Volte em breve!" />
+            ) : ocultos > 0 ? (
+              <EmptyState
+                icon="🙈"
+                title="Você viu todos por enquanto"
+                description="Os animais que você dispensou ficam guardados. Quer dar outra olhada neles?"
+                action={
+                  <Button onClick={reverOcultos} loading={ocupado}>
+                    {textoRestaurar(ocultos)}
+                  </Button>
+                }
+              />
+            ) : (
+              <EmptyState
+                icon="🔍"
+                title="Nenhum animal combina agora"
+                description="Seus critérios obrigatórios deixaram a lista vazia. Que tal rever as suas preferências?"
+                action={<LinkButton href={ROTAS.adotante.preferencias}>Rever preferências</LinkButton>}
+              />
+            )}
+          </>
         )}
         <ul className={styles.feed}>
           {feed.map((item) => (

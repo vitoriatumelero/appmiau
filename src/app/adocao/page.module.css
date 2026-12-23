@@ -25,3 +25,5 @@
 @media (min-width: 960px) {
   .feed { grid-template-columns: repeat(3, 1fr); }
 }
+.tip { display: grid; gap: 12px; justify-items: start; }
+.tipText { margin: 0; }
