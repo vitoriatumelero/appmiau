@@ -1,0 +1,16 @@
+.selo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px 8px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-stronger);
+}
+.alta { background: var(--color-primary-stronger); color: var(--color-white); }
+.boa { background: var(--color-primary-soft); color: var(--color-primary-stronger); }
+.possivel { background: var(--color-secondary); color: var(--color-text); }
+.icone { font-size: 1.3rem; line-height: 1; }
+.texto { display: grid; line-height: 1.2; }
+.rotulo { font-weight: 800; font-size: 0.9rem; }
+.percentual { font-size: 0.8rem; font-weight: 600; opacity: 0.95; }
