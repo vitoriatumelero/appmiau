@@ -1,0 +1,114 @@
+"use client";
+
+import Image from "next/image";
+import { useParams, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { Alert, Badge, Button, EmptyState, LinkButton, Skeleton } from "@/components/ui";
+import { ROTAS } from "@/lib/inicio/rotas";
+import { etiquetasDaFicha } from "@/lib/pets/ficha";
+import { EMOJI_ESPECIE, resumoDoAnimal } from "@/lib/pets/rotulos";
+import type { AnimalDoc } from "@/models";
+import { lerAnimal } from "@/services/animais";
+import { observarSessao } from "@/services/auth";
+import { friendlyMessage } from "@/services/firebase";
+import styles from "./page.module.css";
+
+export default function AnimalPage() {
+  const router = useRouter();
+  const { id } = useParams<{ id: string }>();
+  const [carregando, setCarregando] = useState(true);
+  const [animal, setAnimal] = useState<AnimalDoc | null>(null);
+  const [erro, setErro] = useState("");
+
+  useEffect(() => {
+    let cancelado = false;
+    let cancelar = () => {};
+    const falhar = (err: unknown) => {
+      if (cancelado) return;
+      setErro(friendlyMessage(err));
+      setCarregando(false);
+    };
+    try {
+      cancelar = observarSessao((user) => {
+        if (cancelado) return;
+        if (!user) {
+          router.replace(ROTAS.login);
+          return;
+        }
+        lerAnimal(id)
+          .then((doc) => {
+            if (cancelado) return;
+            setAnimal(doc);
+            setCarregando(false);
+          })
+          .catch(falhar);
+      });
+    } catch (err) {
+      queueMicrotask(() => falhar(err));
+    }
+    return () => {
+      cancelado = true;
+      cancelar();
+    };
+  }, [id, router]);
+
+  if (carregando) {
+    return (
+      <main className={styles.page} aria-busy="true">
+        <p className={styles.srOnly} role="status">
+          Carregando o animal...
+        </p>
+        <div className={styles.content}>
+          <Skeleton size="image" />
+          <Skeleton size="title" />
+        </div>
+      </main>
+    );
+  }
+
+  return (
+    <main className={styles.page}>
+      <div className={styles.content}>
+        <LinkButton href={ROTAS.adotante.feed} variant="ghost">
+          ← Voltar para a lista
+        </LinkButton>
+        {erro && (
+          <div className={styles.retry}>
+            <Alert>{erro}</Alert>
+            <Button variant="secondary" onClick={() => window.location.reload()}>
+              Tentar novamente
+            </Button>
+          </div>
+        )}
+        {!animal && !erro && (
+          <EmptyState icon="🔍" title="Não encontramos este animal" description="Ele pode ter sido adotado ou o link está incorreto." action={<LinkButton href={ROTAS.adotante.feed}>Ver outros animais</LinkButton>} />
+        )}
+        {animal && (
+          <article className={styles.card}>
+            <div className={styles.photo}>
+              {animal.fotoUrl ? (
+                <Image src={animal.fotoUrl} alt={`Foto de ${animal.nome}`} fill sizes="(min-width: 640px) 560px, 100vw" unoptimized className={styles.image} />
+              ) : (
+                <span className={styles.placeholder} aria-hidden="true">
+                  {EMOJI_ESPECIE[animal.especie]}
+                </span>
+              )}
+            </div>
+            <div className={styles.body}>
+              <h1 className={styles.name}>{animal.nome}</h1>
+              <p className={styles.summary}>{resumoDoAnimal(animal)}</p>
+              <div className={styles.badges}>
+                {etiquetasDaFicha(animal.ficha).map((e) => (
+                  <Badge key={e.texto} tone={e.tom}>
+                    {e.texto}
+                  </Badge>
+                ))}
+              </div>
+              <p className={styles.description}>{animal.descricao}</p>
+            </div>
+          </article>
+        )}
+      </div>
+    </main>
+  );
+}
