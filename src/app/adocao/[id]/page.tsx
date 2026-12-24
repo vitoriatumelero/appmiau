@@ -3,11 +3,13 @@
 import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
+import { BarraAdotar } from "@/components/adocao/BarraAdotar";
 import { FichaSaude } from "@/components/adocao/FichaSaude";
 import { OngCard } from "@/components/adocao/OngCard";
 import { SeloAfinidade } from "@/components/adocao/SeloAfinidade";
 import { Alert, Badge, Button, EmptyState, LinkButton, Skeleton } from "@/components/ui";
 import { calcularCompatibilidade } from "@/lib/compatibility";
+import { linkAdocao } from "@/lib/adocao/whatsappOng";
 import { perfilParaMatch } from "@/lib/adocao/perfilMatch";
 import { ROTAS } from "@/lib/inicio/rotas";
 import { etiquetasDaFicha } from "@/lib/pets/ficha";
@@ -17,7 +19,7 @@ import type { AdotanteDoc, AnimalDoc, OngDoc } from "@/models";
 import { lerAdotante } from "@/services/adotantes";
 import { lerAnimal } from "@/services/animais";
 import { observarSessao } from "@/services/auth";
-import { lerInteresse } from "@/services/interesses";
+import { lerInteresse, registrarInteresse } from "@/services/interesses";
 import { lerPerfilOng } from "@/services/ongs";
 import { friendlyMessage } from "@/services/firebase";
 import styles from "./page.module.css";
@@ -75,6 +77,16 @@ export default function AnimalPage() {
     };
   }, [id, router]);
 
+  // O link abre na hora; o registro do interesse acontece em paralelo, sem travar a conversa.
+  function registrar() {
+    if (!animal || !adotante || interessado) return;
+    setInteressado(true);
+    registrarInteresse(adotante.uid, animal).catch((err) => {
+      setInteressado(false);
+      setErro(friendlyMessage(err));
+    });
+  }
+
   const match = useMemo(() => (animal && adotante ? calcularCompatibilidade(animal, perfilParaMatch(adotante)) : null), [animal, adotante]);
 
   if (carregando) {
@@ -120,6 +132,7 @@ export default function AnimalPage() {
               )}
             </div>
             <div className={styles.body}>
+              {animal.status === "adotado" && <p className={styles.adopted}>🎉 {animal.nome} já encontrou uma família.</p>}
               <h1 className={styles.name}>{animal.nome}</h1>
               <p className={styles.summary}>{resumoDoAnimal(animal)}</p>
               <div className={styles.badges}>
@@ -185,6 +198,9 @@ export default function AnimalPage() {
           </article>
         )}
       </div>
+      {animal && animal.status === "disponivel" && adotante && (
+        <BarraAdotar nome={animal.nome} href={linkAdocao(ong?.whatsapp, adotante.nome, animal.nome)} interessado={interessado} onInteresse={registrar} />
+      )}
     </main>
   );
 }
