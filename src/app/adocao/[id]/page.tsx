@@ -7,9 +7,12 @@ import { Alert, Badge, Button, EmptyState, LinkButton, Skeleton } from "@/compon
 import { ROTAS } from "@/lib/inicio/rotas";
 import { etiquetasDaFicha } from "@/lib/pets/ficha";
 import { EMOJI_ESPECIE, resumoDoAnimal } from "@/lib/pets/rotulos";
-import type { AnimalDoc } from "@/models";
+import type { AdotanteDoc, AnimalDoc, OngDoc } from "@/models";
+import { lerAdotante } from "@/services/adotantes";
 import { lerAnimal } from "@/services/animais";
 import { observarSessao } from "@/services/auth";
+import { lerInteresse } from "@/services/interesses";
+import { lerPerfilOng } from "@/services/ongs";
 import { friendlyMessage } from "@/services/firebase";
 import styles from "./page.module.css";
 
@@ -18,6 +21,9 @@ export default function AnimalPage() {
   const { id } = useParams<{ id: string }>();
   const [carregando, setCarregando] = useState(true);
   const [animal, setAnimal] = useState<AnimalDoc | null>(null);
+  const [ong, setOng] = useState<OngDoc | null>(null);
+  const [adotante, setAdotante] = useState<AdotanteDoc | null>(null);
+  const [interessado, setInteressado] = useState(false);
   const [erro, setErro] = useState("");
 
   useEffect(() => {
@@ -36,9 +42,20 @@ export default function AnimalPage() {
           return;
         }
         lerAnimal(id)
-          .then((doc) => {
+          .then(async (doc) => {
+            // A ONG, o perfil de quem adota e o interesse já registrado dependem do animal.
+            const [perfilOng, perfil, interesse] = doc
+              ? await Promise.all([lerPerfilOng(doc.ongUid), lerAdotante(user.uid), lerInteresse(user.uid, doc.id)])
+              : [null, null, null];
             if (cancelado) return;
+            if (doc && !perfil) {
+              router.replace(ROTAS.adotante.perfil);
+              return;
+            }
             setAnimal(doc);
+            setOng(perfilOng);
+            setAdotante(perfil);
+            setInteressado(!!interesse);
             setCarregando(false);
           })
           .catch(falhar);
