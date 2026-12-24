@@ -50,13 +50,16 @@ interface LinkButtonProps extends CommonProps {
   href: string;
   /** Abre em outra aba (usado para o WhatsApp e outros sites). */
   external?: boolean;
+  /** Chamado ao tocar no link, sem impedir a navegação (útil para registrar o clique). */
+  onClick?: () => void;
 }
 
-export function LinkButton({ href, variant = "primary", fullWidth, external, children }: LinkButtonProps) {
+export function LinkButton({ href, variant = "primary", fullWidth, external, onClick, children }: LinkButtonProps) {
   return (
     <Link
       href={href}
       className={classes(variant, fullWidth)}
+      onClick={onClick}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
     >
       {children}
