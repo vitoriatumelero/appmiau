@@ -21,3 +21,4 @@
 @media (min-width: 640px) {
   .traits { grid-template-columns: 1fr 1fr; }
 }
+.muted { margin: 0; color: var(--color-text-muted); }

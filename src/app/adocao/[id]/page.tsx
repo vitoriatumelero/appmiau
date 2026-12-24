@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { FichaSaude } from "@/components/adocao/FichaSaude";
+import { OngCard } from "@/components/adocao/OngCard";
 import { Alert, Badge, Button, EmptyState, LinkButton, Skeleton } from "@/components/ui";
 import { ROTAS } from "@/lib/inicio/rotas";
 import { etiquetasDaFicha } from "@/lib/pets/ficha";
@@ -141,6 +142,11 @@ export default function AnimalPage() {
                 </dl>
               </section>
               <FichaSaude ficha={animal.ficha} nome={animal.nome} />
+              {ong ? (
+                <OngCard ong={ong} />
+              ) : (
+                <p className={styles.muted}>Os dados da ONG responsável não estão disponíveis no momento.</p>
+              )}
             </div>
           </article>
         )}
