@@ -3,9 +3,11 @@
 import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { FichaSaude } from "@/components/adocao/FichaSaude";
 import { Alert, Badge, Button, EmptyState, LinkButton, Skeleton } from "@/components/ui";
 import { ROTAS } from "@/lib/inicio/rotas";
 import { etiquetasDaFicha } from "@/lib/pets/ficha";
+import { tracosDoAnimal } from "@/lib/pets/personalidade";
 import { EMOJI_ESPECIE, resumoDoAnimal } from "@/lib/pets/rotulos";
 import type { AdotanteDoc, AnimalDoc, OngDoc } from "@/models";
 import { lerAdotante } from "@/services/adotantes";
@@ -122,6 +124,23 @@ export default function AnimalPage() {
                 ))}
               </div>
               <p className={styles.description}>{animal.descricao}</p>
+              <section className={styles.section} aria-labelledby="personalidade">
+                <h2 id="personalidade" className={styles.sectionTitle}>
+                  Jeito de ser
+                </h2>
+                <dl className={styles.traits}>
+                  {tracosDoAnimal(animal).map((traco) => (
+                    <div key={traco.titulo} className={styles.trait}>
+                      <dt className={styles.traitName}>{traco.titulo}</dt>
+                      <dd className={styles.traitValue}>
+                        <strong>{traco.valor}</strong>
+                        <span>{traco.detalhe}</span>
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+              <FichaSaude ficha={animal.ficha} nome={animal.nome} />
             </div>
           </article>
         )}

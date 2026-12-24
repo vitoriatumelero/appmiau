@@ -11,3 +11,13 @@
 .badges { display: flex; flex-wrap: wrap; gap: 6px; }
 .description { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
 .srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.section { display: grid; gap: 12px; }
+.sectionTitle { font-size: 1.1rem; }
+.traits { margin: 0; display: grid; gap: 10px; }
+.trait { display: grid; gap: 2px; padding: 12px 14px; border-radius: var(--radius-md); background: var(--color-primary-soft); }
+.traitName { font-size: 0.85rem; font-weight: 700; color: var(--color-primary-stronger); text-transform: uppercase; letter-spacing: 0.04em; }
+.traitValue { margin: 0; display: grid; gap: 2px; }
+.traitValue span { color: var(--color-text-muted); font-size: 0.95rem; }
+@media (min-width: 640px) {
+  .traits { grid-template-columns: 1fr 1fr; }
+}
