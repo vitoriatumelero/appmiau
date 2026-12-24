@@ -2,10 +2,13 @@
 
 import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { FichaSaude } from "@/components/adocao/FichaSaude";
 import { OngCard } from "@/components/adocao/OngCard";
+import { SeloAfinidade } from "@/components/adocao/SeloAfinidade";
 import { Alert, Badge, Button, EmptyState, LinkButton, Skeleton } from "@/components/ui";
+import { calcularCompatibilidade } from "@/lib/compatibility";
+import { perfilParaMatch } from "@/lib/adocao/perfilMatch";
 import { ROTAS } from "@/lib/inicio/rotas";
 import { etiquetasDaFicha } from "@/lib/pets/ficha";
 import { tracosDoAnimal } from "@/lib/pets/personalidade";
@@ -72,6 +75,8 @@ export default function AnimalPage() {
     };
   }, [id, router]);
 
+  const match = useMemo(() => (animal && adotante ? calcularCompatibilidade(animal, perfilParaMatch(adotante)) : null), [animal, adotante]);
+
   if (carregando) {
     return (
       <main className={styles.page} aria-busy="true">
@@ -125,6 +130,35 @@ export default function AnimalPage() {
                 ))}
               </div>
               <p className={styles.description}>{animal.descricao}</p>
+              {match && (
+                <section className={styles.section} aria-labelledby="afinidade">
+                  <h2 id="afinidade" className={styles.sectionTitle}>
+                    Por que combina com você
+                  </h2>
+                  {match.selo && <SeloAfinidade selo={match.selo} score={match.score} />}
+                  {match.motivos.length > 0 && (
+                    <ul className={styles.reasons}>
+                      {match.motivos.map((motivo) => (
+                        <li key={motivo}>{motivo}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {match.alertas.map((alerta) => (
+                    <p key={alerta} className={styles.attention}>
+                      <span aria-hidden="true">💡 </span>
+                      {alerta}
+                    </p>
+                  ))}
+                  {!match.compativel && (
+                    <Alert>
+                      {animal.nome} não atende a algo que você marcou como necessário: {match.bloqueios.join(" ")} Você ainda pode conversar com a ONG.
+                    </Alert>
+                  )}
+                  {match.compativel && match.motivos.length === 0 && match.alertas.length === 0 && (
+                    <p className={styles.muted}>Responda os formulários de preferências e estilo de vida para ver o quanto vocês combinam.</p>
+                  )}
+                </section>
+              )}
               <section className={styles.section} aria-labelledby="personalidade">
                 <h2 id="personalidade" className={styles.sectionTitle}>
                   Jeito de ser
