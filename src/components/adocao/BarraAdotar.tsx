@@ -16,7 +16,12 @@ export function BarraAdotar({ nome, href, interessado, onInteresse }: BarraAdota
   if (!href) {
     return (
       <div className={styles.barra}>
-        <p className={styles.aviso}>A ONG ainda não tem um WhatsApp válido cadastrado. Tente de novo mais tarde.</p>
+        <p className={styles.aviso} role="status">
+          <span className={styles.avisoIcone} aria-hidden="true">
+            💬
+          </span>
+          A ONG ainda não tem um WhatsApp válido cadastrado. Tente de novo mais tarde.
+        </p>
       </div>
     );
   }
