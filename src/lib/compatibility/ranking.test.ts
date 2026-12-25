@@ -24,6 +24,13 @@ describe("ranquearAnimais", () => {
     expect(ranquearAnimais([a, b], {}).map((i) => i.animal.nome)).toEqual(["Amora", "Zeca"]);
   });
 
+  it("mantém sempre a mesma ordem para animais com o mesmo nome", () => {
+    const b = criarAnimal({ id: "b", nome: "Mel" });
+    const a = criarAnimal({ id: "a", nome: "Mel" });
+    expect(ranquearAnimais([b, a], {}).map((i) => i.animal.id)).toEqual(["a", "b"]);
+    expect(ranquearAnimais([a, b], {}).map((i) => i.animal.id)).toEqual(["a", "b"]);
+  });
+
   it("tira os incompatíveis e os adotados", () => {
     const adotado = criarAnimal({ id: "4", nome: "Mel", status: "adotado" });
     const rigido = { preferencias: { ...perfil.preferencias, apenasPreferencia: false } };
