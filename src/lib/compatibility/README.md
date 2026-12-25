@@ -46,6 +46,16 @@ Depois, a rotina e a casa ajustam a nota: sem portão seguro ou tela (-10 para c
 
 O resultado traz `motivos` (por que combina) e `alertas` (pontos de atenção) para mostrar no cartão do animal.
 
+## Cenários validados na revisão da Semana 3
+
+Os arquivos `cenario*.test.ts` usam perfis (`perfisExemplo.ts`) e animais (`catalogoExemplo.ts`) de exemplo:
+
+- sem formulários: todos os animais com a nota base 70, em ordem alfabética;
+- família com crianças: animais calmos e saudáveis no topo, ativos e doentes mais abaixo;
+- esportista com exigências rígidas: só os animais que atendem a tudo continuam no feed;
+- apartamento sem tela: descontos para gatos e cães, sem nunca passar de 0 a 100;
+- "Não Interessado": o animal sai do feed, o próximo sobe e o desfazer devolve o animal à sua posição.
+
 ## Testes
 
 `npx vitest run src/lib/compatibility` cobre cada etapa e cenários completos de match, sem depender de rede.
