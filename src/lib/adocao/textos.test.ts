@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { textoAfinidade, textoOcultado, textoQuantidadeFeed, textoRestaurar } from "./textos";
+import { textoAfinidade, textoBloqueios, textoOcultado, textoQuantidadeFeed, textoRestaurar } from "./textos";
 
 describe("textos do feed de adoção", () => {
   it("arredonda e limita a afinidade", () => {
@@ -18,5 +18,15 @@ describe("textos do feed de adoção", () => {
 
   it("avisa quem saiu da lista", () => {
     expect(textoOcultado("Luna")).toBe("Luna saiu da sua lista.");
+  });
+
+  it("separa os motivos do bloqueio com ponto e vírgula e fecha a frase", () => {
+    expect(textoBloqueios("Luna", ["Tem uma doença que exige cuidados", "Está em outra fase da vida."])).toBe(
+      "Luna não atende a algo que você marcou como necessário: Tem uma doença que exige cuidados; Está em outra fase da vida. Você ainda pode conversar com a ONG.",
+    );
+  });
+
+  it("funciona sem motivos detalhados", () => {
+    expect(textoBloqueios("Bella", [])).toBe("Bella não atende a algo que você marcou como necessário. Você ainda pode conversar com a ONG.");
   });
 });

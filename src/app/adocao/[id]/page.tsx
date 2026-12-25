@@ -10,6 +10,7 @@ import { SeloAfinidade } from "@/components/adocao/SeloAfinidade";
 import { Alert, Badge, Button, EmptyState, LinkButton, Skeleton } from "@/components/ui";
 import { calcularCompatibilidade } from "@/lib/compatibility";
 import { linkAdocao } from "@/lib/adocao/whatsappOng";
+import { textoBloqueios } from "@/lib/adocao/textos";
 import { perfilParaMatch } from "@/lib/adocao/perfilMatch";
 import { ROTAS } from "@/lib/inicio/rotas";
 import { etiquetasDaFicha } from "@/lib/pets/ficha";
@@ -164,7 +165,7 @@ export default function AnimalPage() {
                   ))}
                   {!match.compativel && (
                     <Alert>
-                      {animal.nome} não atende a algo que você marcou como necessário: {match.bloqueios.join(" ")} Você ainda pode conversar com a ONG.
+                      {textoBloqueios(animal.nome, match.bloqueios)}
                     </Alert>
                   )}
                   {match.compativel && match.motivos.length === 0 && match.alertas.length === 0 && (
