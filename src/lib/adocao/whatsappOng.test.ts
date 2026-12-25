@@ -13,6 +13,11 @@ describe("whatsapp da ONG", () => {
     expect(mensagemParaOng("  ", "Bella")).toMatch(/^Olá! Eu vi o\(a\) Bella/);
   });
 
+  it("limpa espaços do nome do animal e usa um texto neutro se ele estiver vazio", () => {
+    expect(mensagemParaOng("Ana", "  Dona   Luna ")).toContain("o(a) Dona Luna no MiAu");
+    expect(mensagemParaOng("Ana", "   ")).toContain("o(a) animal no MiAu");
+  });
+
   it("gera o link wa.me com a mensagem codificada", () => {
     const link = linkAdocao("5511987654321", "Maria", "Luna");
     expect(link?.startsWith("https://wa.me/5511987654321?text=")).toBe(true);
