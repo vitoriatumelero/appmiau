@@ -18,3 +18,10 @@ export function textoOcultado(nome: string): string {
 export function textoRestaurar(total: number): string {
   return total === 1 ? "Rever 1 animal oculto" : `Rever ${total} animais ocultos`;
 }
+
+/** Frase do aviso do perfil quando o animal não atende ao que o adotante marcou como necessário. */
+export function textoBloqueios(nome: string, bloqueios: readonly string[]): string {
+  const motivos = bloqueios.map((b) => b.trim().replace(/[.;]+$/, "")).filter(Boolean);
+  const detalhe = motivos.length ? `: ${motivos.join("; ")}.` : ".";
+  return `${nome} não atende a algo que você marcou como necessário${detalhe} Você ainda pode conversar com a ONG.`;
+}
