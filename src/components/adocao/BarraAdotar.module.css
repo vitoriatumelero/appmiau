@@ -2,3 +2,4 @@
 .status { margin: 0; text-align: center; font-size: 0.9rem; color: var(--color-text-muted); }
 .registrado { color: var(--color-success); font-weight: 700; }
 .aviso { margin: 0; text-align: center; color: var(--color-text); }
+.srOnly { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

@@ -24,6 +24,7 @@ export function BarraAdotar({ nome, href, interessado, onInteresse }: BarraAdota
     <div className={styles.barra}>
       <LinkButton href={href} external fullWidth onClick={onInteresse}>
         {interessado ? `Conversar sobre ${nome}` : "Adotar / Me Interessei"}
+        <span className={styles.srOnly}> (abre o WhatsApp da ONG em outra aba)</span>
       </LinkButton>
       <p className={styles.status} role="status">
         {interessado ? <span className={styles.registrado}>✓ A ONG já sabe do seu interesse em {nome}.</span> : "Abrimos o WhatsApp da ONG e avisamos que você se interessou."}
