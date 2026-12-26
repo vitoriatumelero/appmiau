@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { AdocaoCard } from "@/components/adocao/AdocaoCard";
 import { Alert, Avatar, Button, Card, EmptyState, LinkButton, Skeleton } from "@/components/ui";
+import { contarPorDestaque, filtrarPorDestaque, type FiltroDestaque } from "@/lib/adocao/destaques";
 import { conjuntoDeOcultos } from "@/lib/adocao/ocultos";
 import { formulariosPendentes, perfilParaMatch } from "@/lib/adocao/perfilMatch";
 import { textoOcultado, textoQuantidadeFeed, textoRestaurar } from "@/lib/adocao/textos";
@@ -25,6 +26,7 @@ export default function AdocaoPage() {
   const [animais, setAnimais] = useState<AnimalDoc[]>([]);
   const [erro, setErro] = useState("");
   const [ocupado, setOcupado] = useState(false);
+  const [filtro, setFiltro] = useState<FiltroDestaque>("todos");
   const [ultimo, setUltimo] = useState<{ id: string; nome: string } | null>(null);
 
   useEffect(() => {
@@ -72,6 +74,9 @@ export default function AdocaoPage() {
     () => (adotante ? ranquearAnimais(animais, perfilParaMatch(adotante), conjuntoDeOcultos(adotante.naoInteressados)) : []),
     [adotante, animais],
   );
+
+  const contagens = useMemo(() => contarPorDestaque(feed), [feed]);
+  const visiveis = useMemo(() => filtrarPorDestaque(feed, filtro), [feed, filtro]);
 
   async function naoInteressado(animalId: string) {
     if (!adotante) return;
@@ -202,7 +207,7 @@ export default function AdocaoPage() {
           </>
         )}
         <ul className={styles.feed}>
-          {feed.map((item) => (
+          {visiveis.map((item) => (
             <li key={item.animal.id}>
               <AdocaoCard item={item} onNaoInteressado={naoInteressado} ocupado={ocupado} />
             </li>
