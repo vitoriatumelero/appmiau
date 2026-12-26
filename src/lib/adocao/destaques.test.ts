@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { branquinha, luna, thor } from "@/lib/compatibility/catalogoExemplo";
 import { criarAnimal, fichaSaudavel } from "@/lib/compatibility/exemplos";
-import { ehAnimalEspecial, ehIdoso, temDoencaCronica } from "./destaques";
+import { ehAnimalEspecial, ehIdoso, passaNoFiltro, temDoencaCronica } from "./destaques";
 
 describe("destaques da vitrine", () => {
   it("reconhece o animal especial pela ficha", () => {
@@ -23,5 +23,17 @@ describe("destaques da vitrine", () => {
   it("reconhece o idoso pela faixa etária", () => {
     expect(ehIdoso(thor)).toBe(true);
     expect(ehIdoso(luna)).toBe(false);
+  });
+
+  it("o filtro todos deixa passar qualquer animal", () => {
+    expect(passaNoFiltro(branquinha, "todos")).toBe(true);
+    expect(passaNoFiltro(thor, "todos")).toBe(true);
+  });
+
+  it("cada filtro aceita só o seu grupo", () => {
+    expect(passaNoFiltro(thor, "idosos")).toBe(true);
+    expect(passaNoFiltro(thor, "cronicas")).toBe(false);
+    expect(passaNoFiltro(luna, "cronicas")).toBe(true);
+    expect(passaNoFiltro(luna, "especiais")).toBe(false);
   });
 });
