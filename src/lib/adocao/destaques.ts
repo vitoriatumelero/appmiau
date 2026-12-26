@@ -29,3 +29,9 @@ const REGRAS: Record<FiltroDestaque, (animal: AnimalDoc) => boolean> = {
 export function passaNoFiltro(animal: AnimalDoc, filtro: FiltroDestaque): boolean {
   return REGRAS[filtro](animal);
 }
+
+/** Mantém no feed só os animais do filtro escolhido, sem mudar a ordem do ranking. */
+export function filtrarPorDestaque<T extends { animal: AnimalDoc }>(itens: readonly T[], filtro: FiltroDestaque): T[] {
+  if (filtro === "todos") return [...itens];
+  return itens.filter((item) => passaNoFiltro(item.animal, filtro));
+}
