@@ -33,3 +33,12 @@
 @media (prefers-reduced-motion: reduce) {
   .face { transition: none; }
 }
+@media (max-width: 639px) {
+  .chips {
+    margin-inline: -16px;
+    padding-inline: 16px;
+    scroll-padding-inline: 16px;
+    scrollbar-width: none;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+}
