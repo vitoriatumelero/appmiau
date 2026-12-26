@@ -1,0 +1,21 @@
+.box {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 2px dashed var(--color-primary);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+}
+.title { font-size: 0.95rem; color: var(--color-primary-stronger); }
+.list { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 0.92rem; }
+.note {
+  margin: 0;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
