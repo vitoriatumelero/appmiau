@@ -35,3 +35,13 @@ export function filtrarPorDestaque<T extends { animal: AnimalDoc }>(itens: reado
   if (filtro === "todos") return [...itens];
   return itens.filter((item) => passaNoFiltro(item.animal, filtro));
 }
+
+/** Quantos animais do feed entram em cada filtro (usado nos números dos botões). */
+export function contarPorDestaque(itens: readonly { animal: AnimalDoc }[]): Record<FiltroDestaque, number> {
+  return {
+    todos: itens.length,
+    especiais: itens.filter((i) => ehAnimalEspecial(i.animal)).length,
+    cronicas: itens.filter((i) => temDoencaCronica(i.animal)).length,
+    idosos: itens.filter((i) => ehIdoso(i.animal)).length,
+  };
+}
