@@ -1,0 +1,19 @@
+import type { AnimalDoc } from "@/models";
+
+/** Filtros rápidos da vitrine de adoção. */
+export type FiltroDestaque = "todos" | "especiais" | "cronicas" | "idosos";
+
+/** Animal com deficiência física ou sensorial (cego, amputado, paraplégico...). */
+export function ehAnimalEspecial(animal: AnimalDoc): boolean {
+  return !!animal.ficha?.animalEspecial;
+}
+
+/** Animal com uma doença que exige tratamento contínuo (ex.: FIV/FeLV). */
+export function temDoencaCronica(animal: AnimalDoc): boolean {
+  return !!animal.ficha?.possuiDoenca;
+}
+
+/** Animal na faixa etária de idoso. */
+export function ehIdoso(animal: AnimalDoc): boolean {
+  return animal.faixaEtaria === "idoso";
+}
