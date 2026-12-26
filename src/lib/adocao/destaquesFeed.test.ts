@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { catalogo } from "@/lib/compatibility/catalogoExemplo";
 import { ranquearAnimais } from "@/lib/compatibility";
-import { filtrarPorDestaque } from "./destaques";
+import { contarPorDestaque, filtrarPorDestaque } from "./destaques";
 
 const feed = ranquearAnimais(catalogo, {});
 
@@ -22,5 +22,15 @@ describe("filtro do feed por destaque", () => {
 
   it("devolve lista vazia quando ninguém é do grupo", () => {
     expect(filtrarPorDestaque(feed, "especiais")).toEqual([]);
+  });
+});
+
+describe("contagem por destaque", () => {
+  it("conta cada grupo do feed", () => {
+    expect(contarPorDestaque(feed)).toEqual({ todos: 4, especiais: 0, cronicas: 1, idosos: 1 });
+  });
+
+  it("zera tudo com o feed vazio", () => {
+    expect(contarPorDestaque([])).toEqual({ todos: 0, especiais: 0, cronicas: 0, idosos: 0 });
   });
 });
