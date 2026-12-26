@@ -3,10 +3,11 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { AdocaoCard } from "@/components/adocao/AdocaoCard";
-import { Alert, Avatar, Button, Card, EmptyState, LinkButton, Skeleton } from "@/components/ui";
+import { Alert, Avatar, Button, Card, EmptyState, FilterChips, LinkButton, Skeleton } from "@/components/ui";
 import { contarPorDestaque, filtrarPorDestaque, type FiltroDestaque } from "@/lib/adocao/destaques";
 import { conjuntoDeOcultos } from "@/lib/adocao/ocultos";
 import { formulariosPendentes, perfilParaMatch } from "@/lib/adocao/perfilMatch";
+import { DESCRICAO_DESTAQUE, ICONE_DESTAQUE, ROTULO_DESTAQUE, textoContagemDestaque, tituloVazioDestaque } from "@/lib/adocao/destaquesTextos";
 import { textoOcultado, textoQuantidadeFeed, textoRestaurar } from "@/lib/adocao/textos";
 import { ranquearAnimais } from "@/lib/compatibility";
 import { ROTAS } from "@/lib/inicio/rotas";
@@ -18,6 +19,8 @@ import { friendlyMessage } from "@/services/firebase";
 import styles from "./page.module.css";
 
 type Estado = "carregando" | "pronto";
+
+const FILTROS: FiltroDestaque[] = ["todos", "especiais", "cronicas", "idosos"];
 
 export default function AdocaoPage() {
   const router = useRouter();
@@ -172,9 +175,23 @@ export default function AdocaoPage() {
           </Card>
         )}
         {feed.length > 0 && (
+          <FilterChips
+            legend="Filtro rápido"
+            value={filtro}
+            onChange={setFiltro}
+            chips={FILTROS.map((f) => ({
+              value: f,
+              label: ROTULO_DESTAQUE[f],
+              icon: ICONE_DESTAQUE[f],
+              count: contagens[f],
+              ariaLabel: textoContagemDestaque(f, contagens[f]),
+            }))}
+          />
+        )}
+        {feed.length > 0 && (
           <div className={styles.toolbar}>
             <p className={styles.count} role="status">
-              {textoQuantidadeFeed(feed.length)}
+              {textoQuantidadeFeed(visiveis.length)}
             </p>
             <LinkButton href={ROTAS.adotante.preferencias} variant="ghost">
               Ajustar preferências
