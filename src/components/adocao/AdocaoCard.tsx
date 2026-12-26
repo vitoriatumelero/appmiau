@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Badge, Button, LinkButton } from "@/components/ui";
+import { CuidadosDestaque } from "./CuidadosDestaque";
 import { SeloAfinidade } from "./SeloAfinidade";
 import { ROTAS } from "@/lib/inicio/rotas";
 import { EMOJI_ESPECIE, resumoDoAnimal } from "@/lib/pets/rotulos";
@@ -52,6 +53,8 @@ export function AdocaoCard({ item, onNaoInteressado, ocupado }: AdocaoCardProps)
             ))}
           </div>
         )}
+
+        <CuidadosDestaque animal={animal} />
 
         {match.motivos.length > 0 && (
           <section className={styles.reasons} aria-label={`Por que ${animal.nome} combina com você`}>
