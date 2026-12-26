@@ -17,3 +17,15 @@ export function temDoencaCronica(animal: AnimalDoc): boolean {
 export function ehIdoso(animal: AnimalDoc): boolean {
   return animal.faixaEtaria === "idoso";
 }
+
+const REGRAS: Record<FiltroDestaque, (animal: AnimalDoc) => boolean> = {
+  todos: () => true,
+  especiais: ehAnimalEspecial,
+  cronicas: temDoencaCronica,
+  idosos: ehIdoso,
+};
+
+/** Diz se o animal aparece no filtro escolhido. */
+export function passaNoFiltro(animal: AnimalDoc, filtro: FiltroDestaque): boolean {
+  return REGRAS[filtro](animal);
+}
