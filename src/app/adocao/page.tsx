@@ -198,6 +198,25 @@ export default function AdocaoPage() {
             </LinkButton>
           </div>
         )}
+        {filtro !== "todos" && DESCRICAO_DESTAQUE[filtro] && feed.length > 0 && (
+          <Card>
+            <p className={styles.destaqueText}>
+              <strong>
+                <span aria-hidden="true">{ICONE_DESTAQUE[filtro]} </span>
+                {ROTULO_DESTAQUE[filtro]}.
+              </strong>{" "}
+              {DESCRICAO_DESTAQUE[filtro]}
+            </p>
+          </Card>
+        )}
+        {feed.length > 0 && visiveis.length === 0 && !erro && (
+          <EmptyState
+            icon={ICONE_DESTAQUE[filtro]}
+            title={tituloVazioDestaque(filtro)}
+            description="Que tal olhar todos os animais? Novos amigos chegam sempre."
+            action={<Button onClick={() => setFiltro("todos")}>Ver todos os animais</Button>}
+          />
+        )}
         {feed.length === 0 && !erro && (
           <>
             {animais.length === 0 ? (
