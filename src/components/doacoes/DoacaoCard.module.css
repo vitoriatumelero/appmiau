@@ -1,0 +1,11 @@
+.card { display: grid; gap: 16px; }
+.head { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.logo { position: relative; flex: none; width: 56px; height: 56px; border-radius: 50%; overflow: hidden; background: var(--color-primary-soft); display: grid; place-items: center; font-size: 1.6rem; }
+.logoImage { object-fit: cover; }
+.name { font-size: 1.15rem; overflow-wrap: anywhere; }
+.section { display: grid; gap: 8px; padding: 14px; border-radius: var(--radius-md); background: var(--color-primary-soft); }
+.label { margin: 0; font-size: 0.85rem; font-weight: 800; color: var(--color-primary-stronger); text-transform: uppercase; letter-spacing: 0.04em; }
+.value { margin: 0; font-weight: 700; overflow-wrap: anywhere; user-select: all; }
+.address { margin: 0; line-height: 1.5; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: flex-start; }
+.empty { margin: 0; color: var(--color-text-muted); font-size: 0.95rem; }
