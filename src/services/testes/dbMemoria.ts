@@ -31,6 +31,10 @@ export async function listarPorCampo<T>(colecao: string, campo: string, valor: s
   return [...da(colecao).values()].filter((d) => d[campo] === valor).map((d) => structuredClone(d) as T);
 }
 
+export async function listarColecao<T>(colecao: string): Promise<T[]> {
+  return [...da(colecao).values()].map((d) => structuredClone(d) as T);
+}
+
 export async function novoIdDocumento(): Promise<string> {
   sequencia += 1;
   return `id-${sequencia}`;

@@ -28,3 +28,10 @@ export const listarPorCampo = <T = DocumentData>(colecao: string, campo: string,
 
 /** Gera um identificador novo para um documento da coleção, sem gravar nada. */
 export const novoIdDocumento = (colecao: string) => safely(async () => doc(collection(getDb(), colecao)).id);
+
+/** Lista todos os documentos de uma coleção. */
+export const listarColecao = <T = DocumentData>(colecao: string) =>
+  safely(async () => {
+    const snap = await getDocs(collection(getDb(), colecao));
+    return snap.docs.map((d) => d.data() as T);
+  });
