@@ -7,6 +7,7 @@ export { Card } from "./Card";
 export { Checkbox } from "./Checkbox";
 export { CheckboxGroup, type CheckboxOption } from "./CheckboxGroup";
 export { ChoiceCard } from "./ChoiceCard";
+export { CopyButton } from "./CopyButton";
 export { EmptyState } from "./EmptyState";
 export { FilterChips, type FilterChip } from "./FilterChips";
 export { ImageUpload } from "./ImageUpload";
