@@ -152,6 +152,11 @@ export default function AdocaoPage() {
           <p className={styles.eyebrow}>{primeiroNome ? `Olá, ${primeiroNome}!` : "Olá!"}</p>
           <h1 className={styles.title}>Quem está esperando por você</h1>
         </div>
+        <div className={styles.headerAction}>
+          <LinkButton href={ROTAS.doacoes} variant="secondary">
+            💝 Ajudar as ONGs
+          </LinkButton>
+        </div>
       </header>
       <div className={styles.content}>
         {erro && (
