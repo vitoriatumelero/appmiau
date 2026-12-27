@@ -1,7 +1,7 @@
 import type { OngDoc } from "@/models";
 import { normalizarSite, normalizarUsuarioRede, normalizarWhatsapp } from "@/lib/ong/contato";
 import type { PerfilOngInput } from "@/lib/validation/perfilOng";
-import { COLLECTIONS, lerDocumento, salvarDocumento } from "./db";
+import { COLLECTIONS, lerDocumento, listarColecao, salvarDocumento } from "./db";
 
 export const lerPerfilOng = (uid: string) => lerDocumento<OngDoc>(COLLECTIONS.ongs, uid);
 
@@ -21,3 +21,6 @@ export function salvarPerfilOng(uid: string, dados: PerfilOngInput, logoUrl?: st
   };
   return salvarDocumento(COLLECTIONS.ongs, uid, perfil).then(() => perfil);
 }
+
+/** Todas as ONGs cadastradas, para a tela de doações. */
+export const listarOngs = () => listarColecao<OngDoc>(COLLECTIONS.ongs);
