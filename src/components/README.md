@@ -29,3 +29,5 @@ Componentes de UI reutilizáveis. Toda tela nova deve usar estes componentes e a
 - `ui/FilterChips`: filtros rápidos em etiquetas (`legend`, `chips` com `value`, `label`, `icon`, `count` e `ariaLabel`, `value`, `onChange`); botões de rádio reais, foco visível e rolagem horizontal no celular. Usado na vitrine de adoção.
 - `adocao/CuidadosDestaque`: caixa "Um cuidado a mais" do cartão do feed (`animal`); resume em frases os cuidados de animais especiais, com doença crônica ou idosos e mostra o texto da ONG. Não renderiza nada para os demais animais.
 - `ui/CopyButton`: botão que copia um `texto` para a área de transferência (`avisoCopiado`, `avisoErro`, `ariaLabel`); troca o ícone para ✅ e avisa o resultado em uma região `role="status"`, para leitores de tela. Usado para a chave Pix e o endereço das ONGs.
+- `doacoes/DoacaoCard`: cartão de doação de uma ONG (`ong`): logo, nome, chave Pix com botão de copiar e endereço com botões de copiar e de abrir no mapa; mostra avisos acolhedores quando a ONG não informou Pix ou endereço.
+- `doacoes/ItensDoacao`: lista "O que você pode levar" (ração, remédios e cobertores), em cartões coloridos.
