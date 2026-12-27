@@ -4,6 +4,7 @@ import type { UserRole } from "@/models";
 export const ROTAS = {
   inicio: "/inicio",
   login: "/login",
+  doacoes: "/doacoes",
   adotante: {
     perfil: "/adotante/perfil",
     preferencias: "/adotante/preferencias",
