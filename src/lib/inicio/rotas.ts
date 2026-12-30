@@ -5,6 +5,7 @@ export const ROTAS = {
   inicio: "/inicio",
   login: "/login",
   doacoes: "/doacoes",
+  campanhas: "/campanhas",
   adotante: {
     perfil: "/adotante/perfil",
     preferencias: "/adotante/preferencias",
@@ -19,6 +20,7 @@ export const ROTAS = {
     fichaAnimal: (id: string) => `/ong/animais/${id}/ficha`,
     editarAnimal: (id: string) => `/ong/animais/${id}/editar`,
     adotantes: "/ong/adotantes",
+    novaCampanha: "/ong/campanhas/nova",
   },
 } as const;
 
