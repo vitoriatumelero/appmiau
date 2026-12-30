@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { CampanhaDoc } from "@/models";
-import { Button, Card, CopyButton, LinkButton } from "@/components/ui";
+import { Badge, Button, Card, CopyButton, LinkButton } from "@/components/ui";
 import { partesDoSelo } from "@/lib/campanhas/datas";
 import { textoQuando } from "@/lib/campanhas/textos";
 import { infoDoTipo } from "@/lib/campanhas/tipos";
@@ -42,6 +42,7 @@ export function CampanhaCard({ campanha, encerrada, onRemover, removendo }: Camp
             <span className={[styles.tipo, urgente ? styles.urgente : ""].filter(Boolean).join(" ")}>
               <span aria-hidden="true">{tipo.icon}</span> {tipo.label}
             </span>
+            {encerrada && <Badge tone="neutral">Já aconteceu</Badge>}
             <h2 id={tituloId} className={styles.titulo}>
               {campanha.titulo}
             </h2>
