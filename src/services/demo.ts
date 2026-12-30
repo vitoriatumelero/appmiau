@@ -32,7 +32,7 @@ export function usuarioDemo(): User {
     getIdTokenResult: async () => ({} as Awaited<ReturnType<User["getIdTokenResult"]>>),
     reload: async () => {},
     toJSON: () => ({ uid: DEMO_UID, displayName: "Conta Demonstração", email: DEMO_EMAIL }),
-  } as User;
+  } as unknown as User;
 }
 
 export function iniciarSessaoDemo(): User {
