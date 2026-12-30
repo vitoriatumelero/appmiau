@@ -1,4 +1,4 @@
-import { collection, doc, getDoc, getDocs, query, setDoc, where, type DocumentData } from "firebase/firestore";
+import { collection, deleteDoc, doc, getDoc, getDocs, query, setDoc, where, type DocumentData } from "firebase/firestore";
 import { getDb, safely } from "./firebase";
 
 /** Coleções do Firestore. */
@@ -36,3 +36,7 @@ export const listarColecao = <T = DocumentData>(colecao: string) =>
     const snap = await getDocs(collection(getDb(), colecao));
     return snap.docs.map((d) => d.data() as T);
   });
+
+/** Apaga um documento da coleção. */
+export const excluirDocumento = (colecao: string, id: string) =>
+  safely(() => deleteDoc(doc(getDb(), colecao, id)));

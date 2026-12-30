@@ -36,6 +36,10 @@ export async function listarColecao<T>(colecao: string): Promise<T[]> {
   return [...da(colecao).values()].map((d) => structuredClone(d) as T);
 }
 
+export async function excluirDocumento(colecao: string, id: string): Promise<void> {
+  da(colecao).delete(id);
+}
+
 export async function novoIdDocumento(): Promise<string> {
   sequencia += 1;
   return `id-${sequencia}`;
