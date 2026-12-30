@@ -156,6 +156,9 @@ export default function AdocaoPage() {
           <LinkButton href={ROTAS.doacoes} variant="secondary">
             💝 Ajudar as ONGs
           </LinkButton>
+          <LinkButton href={ROTAS.campanhas} variant="secondary">
+            📣 Campanhas
+          </LinkButton>
         </div>
       </header>
       <div className={styles.content}>
