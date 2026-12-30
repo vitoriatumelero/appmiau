@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { CampanhaDoc } from "@/models";
 import { Button, Card, CopyButton, LinkButton } from "@/components/ui";
 import { partesDoSelo } from "@/lib/campanhas/datas";
-import { textoAcessivelCampanha, textoQuando } from "@/lib/campanhas/textos";
+import { textoQuando } from "@/lib/campanhas/textos";
 import { infoDoTipo } from "@/lib/campanhas/tipos";
 import { linkMapa } from "@/lib/doacoes/textos";
 import styles from "./CampanhaCard.module.css";
@@ -25,7 +25,7 @@ export function CampanhaCard({ campanha, encerrada, onRemover, removendo }: Camp
 
   return (
     <Card className={encerrada ? styles.encerrada : undefined}>
-      <article className={styles.card} aria-labelledby={tituloId} aria-description={textoAcessivelCampanha(campanha)}>
+      <article className={styles.card} aria-labelledby={tituloId} aria-describedby={`${tituloId}-detalhes`}>
         {campanha.fotoUrl && (
           <div className={styles.foto}>
             <Image src={campanha.fotoUrl} alt={`Divulgação: ${campanha.titulo}`} fill sizes="(min-width: 640px) 440px, 100vw" unoptimized className={styles.fotoImg} />
@@ -49,7 +49,7 @@ export function CampanhaCard({ campanha, encerrada, onRemover, removendo }: Camp
           </div>
         </div>
         <p className={styles.descricao}>{campanha.descricao}</p>
-        <dl className={styles.detalhes}>
+        <dl id={`${tituloId}-detalhes`} className={styles.detalhes}>
           <div>
             <dt>Quando</dt>
             <dd>{encerrada ? `Aconteceu em ${textoQuando(campanha)}` : textoQuando(campanha)}</dd>

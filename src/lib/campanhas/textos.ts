@@ -14,10 +14,5 @@ export function textoQuando(campanha: Pick<CampanhaDoc, "data" | "horario">): st
   return campanha.horario ? `${data}, às ${campanha.horario.replace(":", "h")}` : data;
 }
 
-/** Frase para o leitor de tela diferenciar os cartões do mural. */
-export function textoAcessivelCampanha(campanha: Pick<CampanhaDoc, "titulo" | "ongNome" | "data" | "horario">): string {
-  return `${campanha.titulo}, da ${campanha.ongNome}. ${textoQuando(campanha)}.`;
-}
-
 export const AVISO_CAMPANHA_PUBLICADA = "Campanha publicada! Ela já está no mural.";
 export const AVISO_CAMPANHA_REMOVIDA = "Campanha removida do mural.";
