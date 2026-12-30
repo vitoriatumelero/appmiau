@@ -1,0 +1,36 @@
+.card { display: grid; gap: 14px; }
+.encerrada { opacity: 0.8; }
+.foto { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius-md); overflow: hidden; background: var(--color-primary-soft); }
+.fotoImg { object-fit: cover; }
+.head { display: flex; gap: 14px; align-items: flex-start; min-width: 0; }
+.selo {
+  flex: none;
+  width: 56px;
+  display: grid;
+  justify-items: center;
+  padding: 8px 0 6px;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-strong);
+  color: var(--color-white);
+  line-height: 1.1;
+}
+.seloDia { font-family: var(--font-title); font-weight: 700; font-size: 1.4rem; }
+.seloMes { font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; }
+.titulos { display: grid; gap: 4px; min-width: 0; }
+.tipo {
+  justify-self: start;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-stronger);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+.urgente { background: var(--color-error-soft); color: var(--color-error); }
+.titulo { font-size: 1.15rem; overflow-wrap: anywhere; text-wrap: balance; }
+.ong { margin: 0; font-size: 0.9rem; color: var(--color-text-muted); }
+.descricao { margin: 0; line-height: 1.55; overflow-wrap: anywhere; white-space: pre-line; }
+.detalhes { margin: 0; display: grid; gap: 8px; padding: 12px 14px; border-radius: var(--radius-md); background: var(--color-primary-soft); }
+.detalhes dt { font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-primary-stronger); }
+.detalhes dd { margin: 0; overflow-wrap: anywhere; }
+.acoes { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: flex-start; }
