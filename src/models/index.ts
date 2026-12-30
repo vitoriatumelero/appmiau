@@ -126,3 +126,22 @@ export interface InteresseDoc {
   adotanteUid: string;
   criadoEm: number;
 }
+
+export type TipoCampanha = "feira_adocao" | "mutirao_castracao" | "campanha_emergencial";
+
+/** Feira, mutirão ou campanha publicada por uma ONG no mural (coleção Campanhas). */
+export interface CampanhaDoc {
+  id: string;
+  ongUid: string;
+  ongNome: string;
+  tipo: TipoCampanha;
+  titulo: string;
+  descricao: string;
+  /** Dia do evento no formato AAAA-MM-DD; opcional nas campanhas emergenciais. */
+  data?: string;
+  /** Horário no formato HH:MM. */
+  horario?: string;
+  local: string;
+  fotoUrl?: string;
+  criadoEm?: number;
+}

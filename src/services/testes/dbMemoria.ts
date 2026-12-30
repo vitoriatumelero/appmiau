@@ -15,6 +15,7 @@ export const COLLECTIONS = {
   ongs: "Ongs",
   animais: "Animais",
   interesses: "Interesses",
+  campanhas: "Campanhas",
 } as const;
 
 export async function lerDocumento<T>(colecao: string, id: string): Promise<T | null> {
