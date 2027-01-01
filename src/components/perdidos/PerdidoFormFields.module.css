@@ -1,0 +1,7 @@
+.section { display: grid; gap: 16px; }
+.sectionTitle { font-size: 1.1rem; }
+.row { display: grid; gap: 16px; }
+.aviso { margin: 0; padding: 10px 14px; border-radius: var(--radius-md); background: var(--color-primary-soft); color: var(--color-primary-stronger); font-size: 0.9rem; line-height: 1.5; }
+@media (min-width: 480px) {
+  .row { grid-template-columns: 1fr 1fr; align-items: start; }
+}
