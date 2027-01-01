@@ -6,6 +6,8 @@ export const ROTAS = {
   login: "/login",
   doacoes: "/doacoes",
   campanhas: "/campanhas",
+  perdidos: "/perdidos",
+  novoPerdido: "/perdidos/novo",
   adotante: {
     perfil: "/adotante/perfil",
     preferencias: "/adotante/preferencias",
