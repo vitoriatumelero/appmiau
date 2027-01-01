@@ -140,6 +140,7 @@ export default function PainelOngPage() {
           <ActionTile href={ROTAS.ong.perfil} icon="✏️" title="Editar perfil" description="Atualize contato, Pix e logo." />
           <ActionTile href={ROTAS.doacoes} icon="💝" title="Ver doações" description="Veja como as ONGs recebem ajuda." />
           <ActionTile href={ROTAS.campanhas} icon="📣" title="Campanhas" description="Divulgue feiras, mutirões e pedidos de ajuda." />
+          <ActionTile href={ROTAS.perdidos} icon="🔎" title="Perdidos e encontrados" description="Ajude a reunir bichinhos e suas famílias." />
         </nav>
 
         <section className={styles.section} aria-labelledby="titulo-animais">

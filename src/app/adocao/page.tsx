@@ -159,6 +159,9 @@ export default function AdocaoPage() {
           <LinkButton href={ROTAS.campanhas} variant="secondary">
             📣 Campanhas
           </LinkButton>
+          <LinkButton href={ROTAS.perdidos} variant="secondary">
+            🔎 Perdidos e encontrados
+          </LinkButton>
         </div>
       </header>
       <div className={styles.content}>
