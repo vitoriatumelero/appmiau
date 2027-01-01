@@ -9,6 +9,7 @@ export const COLLECTIONS = {
   animais: "Animais",
   interesses: "Interesses",
   campanhas: "Campanhas",
+  perdidos: "Perdidos",
 } as const;
 
 export const lerDocumento = <T = DocumentData>(colecao: string, id: string) =>

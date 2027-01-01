@@ -145,3 +145,28 @@ export interface CampanhaDoc {
   fotoUrl?: string;
   criadoEm?: number;
 }
+
+export type SituacaoPerdido = "perdido" | "encontrado";
+export type EspeciePerdido = "cachorro" | "gato" | "outro";
+
+/** Aviso do mural de animais perdidos e encontrados (coleção Perdidos). */
+export interface PerdidoDoc {
+  id: string;
+  autorUid: string;
+  autorNome: string;
+  situacao: SituacaoPerdido;
+  especie: EspeciePerdido;
+  /** Nome do animal, quando a família sabe como ele se chama. */
+  nome?: string;
+  descricao: string;
+  /** Bairro ou ponto de referência aproximado, nunca o endereço completo. */
+  bairro: string;
+  /** Dia em que foi visto pela última vez ou encontrado (AAAA-MM-DD). */
+  data?: string;
+  /** WhatsApp de contato, só dígitos com DDI 55. */
+  contato: string;
+  fotoUrl?: string;
+  /** Vira verdadeiro quando o animal voltou para casa ou achou a família. */
+  resolvido?: boolean;
+  criadoEm?: number;
+}
