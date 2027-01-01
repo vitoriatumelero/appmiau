@@ -137,6 +137,9 @@ export default function PerdidosPage() {
       </header>
       <div className={styles.content}>
         {aviso && <Alert tone="success">{aviso}</Alert>}
+        <p className={styles.dica}>
+          💡 Antes de entregar um animal, peça uma foto ou detalhes que só a família saberia. Combine o encontro em um lugar público e movimentado.
+        </p>
         {erro && (
           <div className={styles.retry}>
             <Alert>{erro}</Alert>

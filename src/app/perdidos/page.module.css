@@ -20,3 +20,4 @@
 .header { gap: 12px; }
 .headerAction { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
 .busca { max-width: 420px; }
+.dica { margin: 0; padding: 12px 16px; border-radius: var(--radius-md); background: var(--color-primary-soft); color: var(--color-primary-stronger); font-size: 0.9rem; line-height: 1.5; }
